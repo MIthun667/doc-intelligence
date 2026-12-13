@@ -42,6 +42,20 @@ function describeInput(c: ToolCall): string {
   return "";
 }
 
+/** What the agent was asked, in words (the raw prompt contains internal ids). */
+function askedFor(r: AgentRun): string | null {
+  if (r.kind === "referee") {
+    const parts = [...r.prompt.matchAll(/- (\w+): reading A = (.*?), reading B = (.*)/g)].map(([, f, a, b]) => {
+      const v = (x: string) => (x === "None" || x === "" ? "not found" : x.replace(/^'|'$/g, ""));
+      return `${(FIELD_LABEL[f] ?? f).toLowerCase()} (${v(a)} vs ${v(b)})`;
+    });
+    return parts.length ? `The two readings disagreed on ${parts.join(", ")}.` : null;
+  }
+  if (r.kind === "cross_check") return "Asked to compare the two records and explain each difference.";
+  if (r.kind === "resolve") return "Asked to re-check a flagged invoice against the original pages.";
+  return null;
+}
+
 /** One-line result of a run, in words. */
 export function runSummary(r: AgentRun): string {
   if (r.status === "failed") return r.error?.includes("max_turns") ? "Ran out of steps before deciding" : "Couldn't finish";
@@ -59,7 +73,7 @@ export function RunRow({ run, open, onToggle, showFile = true }: { run: AgentRun
   const Icon = k.icon;
   const decisions = run.kind === "referee" ? ((run.output?.decisions as { field: string; value: string | null; sure: boolean; evidence: string }[]) ?? []) : [];
   return (
-    <ExpandRow open={open} onToggle={onToggle}
+    <ExpandRow open={open} onToggle={onToggle} dataId={run.id}
       summary={<>
         <span className={`sev ${run.status === "failed" ? "sev-danger" : "sev-ok"}`}><Icon size={16} aria-hidden /></span>
         <span className="list-main">
@@ -68,10 +82,10 @@ export function RunRow({ run, open, onToggle, showFile = true }: { run: AgentRun
         </span>
         <span className="list-end">
           <span className="num" style={{ display: "block", fontWeight: 500 }}>{run.duration_ms != null ? `${(run.duration_ms / 1000).toFixed(1)} s` : "—"}</span>
-          <span className="cell-sub">{run.tool_calls.length} steps, {timeAgo(run.started_at)}</span>
+          <span className="cell-sub">{run.tool_calls.length} {run.tool_calls.length === 1 ? "step" : "steps"}, {timeAgo(run.started_at)}</span>
         </span>
       </>}>
-      <p className="cell-sub" style={{ marginBottom: 8 }}>Asked: {run.prompt.split("\n").slice(0, 3).join(" ")}</p>
+      {askedFor(run) && <p className="cell-sub" style={{ marginBottom: 8 }}>{askedFor(run)}</p>}
       <ol className="timeline">
         {run.tool_calls.map((c, i) => {
           const t = TOOL[c.tool] ?? { label: c.tool, icon: Bot };
@@ -81,7 +95,9 @@ export function RunRow({ run, open, onToggle, showFile = true }: { run: AgentRun
               <span className="tl-icon"><TIcon size={14} aria-hidden /></span>
               <div>
                 <div><b>{t.label}</b> <span className="muted">{describeInput(c)}</span></div>
-                {c.result && c.result !== "[page image]" && <div className="cell-sub tl-result">{c.result}</div>}
+                {/* page and zoom steps return an image; their text caption is only worth showing when the step failed */}
+                {c.result && (c.is_error || !["view_page", "zoom_page"].includes(c.tool)) && c.result !== "[page image]" &&
+                  <div className="cell-sub tl-result">{c.result}</div>}
               </div>
               {c.at_ms != null && <span className="cell-sub num">{(c.at_ms / 1000).toFixed(1)} s</span>}
             </li>

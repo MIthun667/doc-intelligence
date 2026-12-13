@@ -145,6 +145,8 @@ def test_validation_flags_and_manual_correction(client, pdf_factory):
     assert fixed["corrections"][0]["source"] == "user"
 
     reviewed = client.post(f"/api/invoices/{inv['id']}/mark-reviewed").json()
+    # the document follows its invoice: no invoice left to review means the document is done
+    assert client.get(f"/api/documents/{doc_id}").json()["status"] == "completed"
     assert reviewed["needs_review"] is False and all(i["resolved"] for i in reviewed["issues"])
     queue = client.get("/api/invoices", params={"needs_review": "true"}).json()
     assert inv["id"] not in {q["id"] for q in queue}
@@ -228,10 +230,26 @@ def test_agent_runs_are_recorded_and_listed(client):
                RunResult(output={"decisions": []}, cost_usd=0.02, num_turns=3, duration_ms=4200,
                          tool_calls=[{"tool": "view_page", "input": {"page": 1}, "result": "[page image]"}]))
     record_run("cross_check", "x", "claude-opus-5-5", None, error="AgentRunError: error_max_turns")
+    cc_id = uuid.uuid4()
+    record_run("cross_check", "compare", "claude-opus-5-5",
+               RunResult(output={"verdict": "match"}, cost_usd=0.01, num_turns=2, duration_ms=1000), cross_check_id=cc_id)
+    only = client.get("/api/agent-runs", params={"cross_check_id": str(cc_id)}).json()
+    assert len(only) == 1 and only[0]["cross_check_id"] == str(cc_id)
     runs = client.get("/api/agent-runs").json()
     assert {r["kind"] for r in runs} >= {"referee", "cross_check"}
     stats = client.get("/api/agent-runs/stats").json()
     assert stats["failed"] >= 1 and stats["tool_calls"] >= 1 and stats["by_kind"]["referee"] >= 1
+
+
+def test_quality_endpoint(client, pdf_factory):
+    from app.pipeline.runner import process_document
+
+    data = open(pdf_factory([INVOICE_TEXT + "\nquality"], name="q.pdf"), "rb").read()
+    process_document(uuid.UUID(_upload(client, "quality.pdf", data)["document"]["id"]))
+    q = client.get("/api/quality").json()
+    assert q["invoices"] >= 1 and 0 <= q["straight_through_rate"] <= 1
+    assert set(q["field_verification"]) >= {"total", "supplier_name"}
+    assert "referee" in q and "corrections" in q and isinstance(q["daily"], list)
 
 
 def test_rejects_unsupported_upload(client):

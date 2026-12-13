@@ -47,7 +47,7 @@ export default function DocumentsPage() {
 
   return (
     <>
-      <PageHeader title="Documents" description="Every file you've uploaded, and how far along it is."
+      <PageHeader title="Documents"
         actions={failed > 0 && <button className="btn" onClick={async () => { await api("/api/documents/reprocess-failed", { method: "POST" }); load(); }}>
           <RotateCcw size={16} aria-hidden /> Try failed files again</button>} />
       {error && <div style={{ marginBottom: 16 }}><Notice tone="danger">Couldn&apos;t reach the server. Check that the backend is running, then refresh.</Notice></div>}

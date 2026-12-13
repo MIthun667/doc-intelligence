@@ -44,7 +44,8 @@ class AgentStats(BaseModel):
 
 @router.get("", response_model=list[AgentRunOut])
 def list_runs(kind: str | None = None, invoice_id: uuid.UUID | None = None, document_id: uuid.UUID | None = None,
-              status: str | None = None, limit: int = Query(100, le=500), db: Session = Depends(get_db)):
+              cross_check_id: uuid.UUID | None = None, status: str | None = None, limit: int = Query(100, le=500),
+              db: Session = Depends(get_db)):
     stmt = (select(AgentRun, Document.filename).outerjoin(Document, Document.id == AgentRun.document_id)
             .order_by(AgentRun.started_at.desc()))
     if kind:
@@ -53,6 +54,8 @@ def list_runs(kind: str | None = None, invoice_id: uuid.UUID | None = None, docu
         stmt = stmt.where(AgentRun.invoice_id == invoice_id)
     if document_id:
         stmt = stmt.where(AgentRun.document_id == document_id)
+    if cross_check_id:
+        stmt = stmt.where(AgentRun.cross_check_id == cross_check_id)
     if status:
         stmt = stmt.where(AgentRun.status == status)
     out = []

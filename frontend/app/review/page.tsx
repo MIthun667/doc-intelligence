@@ -23,7 +23,7 @@ export default function ReviewPage() {
 
   return (
     <>
-      <PageHeader title="Needs review" description="Invoices where something looks wrong or was hard to read. Open one to check it against the original and fix it." />
+      <PageHeader title="Needs review" info="Invoices where something looks wrong or was hard to read. Open one to compare it with the original and fix it." />
       <section className="panel">
         {error ? (
           <Empty icon={<CheckCircle2 size={22} />} title="Couldn't load the review list">Check that the backend is running, then refresh.</Empty>

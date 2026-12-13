@@ -54,7 +54,7 @@ function SearchView() {
 
   return (
     <>
-      <PageHeader title="Search" description="Search the text of every document, or find invoices by supplier, number or amount." />
+      <PageHeader title="Search" info="Search the text of every document, or find invoices by supplier, number or amount." />
       {error && <div style={{ marginBottom: 16 }}><Notice tone="danger">{error}</Notice></div>}
 
       <section className="panel">

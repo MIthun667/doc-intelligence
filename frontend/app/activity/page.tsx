@@ -28,13 +28,13 @@ export default function ActivityPage() {
 
   return (
     <>
-      <PageHeader title="AI activity" description="Every time the AI agent was asked to settle a disagreement, compare a ledger or check an invoice: what it looked at, what it decided and how long it took." />
+      <PageHeader title="AI activity" info="Every agent run: settling a disagreement between two readings, comparing a ledger, or checking a flagged invoice. Expand a run to see each step." />
       {error && <div style={{ marginBottom: 16 }}><Notice tone="danger">Couldn&apos;t load the activity log.</Notice></div>}
       <section className="panel metrics" aria-label="Agent summary" style={{ marginBottom: 16 }}>
-        <div className="metric"><span className="metric-label">Agent runs</span><div className="metric-value">{stats?.runs ?? "–"}</div><div className="metric-note">{stats ? `${stats.tool_calls} tool calls in total` : ""}</div></div>
-        <div className="metric"><span className="metric-label">Finished</span><div className="metric-value">{stats && stats.runs ? `${Math.round((stats.succeeded / stats.runs) * 100)}%` : "–"}</div><div className="metric-note">{stats?.failed ? `${stats.failed} stopped early` : "None stopped early"}</div></div>
-        <div className="metric"><span className="metric-label">Average time</span><div className="metric-value">{stats?.avg_duration_ms ? `${(stats.avg_duration_ms / 1000).toFixed(1)} s` : "–"}</div><div className="metric-note">per run</div></div>
-        <div className="metric"><span className="metric-label">Cost</span><div className="metric-value">{stats ? `$${stats.cost_usd.toFixed(2)}` : "–"}</div><div className="metric-note">as reported by the Agent SDK</div></div>
+        <div className="metric"><span className="metric-label">Runs</span><div className="metric-value">{stats?.runs ?? "–"}</div></div>
+        <div className="metric"><span className="metric-label">Finished</span><div className="metric-value">{stats && stats.runs ? `${Math.round((stats.succeeded / stats.runs) * 100)}%` : "–"}</div>{stats?.failed ? <div className="metric-note">{stats.failed} stopped early</div> : null}</div>
+        <div className="metric"><span className="metric-label">Avg. time</span><div className="metric-value">{stats?.avg_duration_ms ? `${(stats.avg_duration_ms / 1000).toFixed(1)} s` : "–"}</div></div>
+        <div className="metric"><span className="metric-label">Cost</span><div className="metric-value">{stats ? `$${stats.cost_usd.toFixed(2)}` : "–"}</div></div>
       </section>
       <Section id="activity" title="Runs" count={shown.length}
         tools={<FilterMenu label="Show" value={kind} onChange={setKind} options={[

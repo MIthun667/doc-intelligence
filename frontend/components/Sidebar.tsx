@@ -1,6 +1,6 @@
 "use client";
 import {
-  Bot, FileText, GitCompareArrows, Inbox, LayoutDashboard, Loader2, PanelLeftClose, PanelLeftOpen, Search,
+  Bot, FileText, GitCompareArrows, Inbox, LayoutDashboard, Loader2, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +18,7 @@ const GROUPS = [
     { href: "/review", label: "Needs review", icon: Inbox, count: "review" as const },
     { href: "/matching", label: "Ledger matching", icon: GitCompareArrows, count: "diffs" as const },
     { href: "/activity", label: "AI activity", icon: Bot },
+    { href: "/quality", label: "AI quality", icon: ShieldCheck },
   ] },
   { title: "Find", items: [{ href: "/search", label: "Search", icon: Search }] },
 ];

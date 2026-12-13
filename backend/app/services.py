@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import CrossCheck, Invoice, LineItem, ValidationIssue
+from app.models import CrossCheck, DocStatus, Document, Invoice, LineItem, ValidationIssue
 from app.pipeline.validate import Issue, needs_review, normalize_invoice_number, validate_invoice
 
 EDITABLE_FIELDS = ("invoice_number", "invoice_date", "supplier_name", "customer_name",
@@ -77,6 +77,17 @@ def revalidate(db: Session, inv: Invoice, uncertain_fields: list[str] | None = N
                       for i in issues)
     inv.needs_review = needs_review(issues)
     return issues
+
+
+def refresh_document_status(db: Session, document_id) -> None:
+    """Keep a document's status in step with its invoices after any re-check (manual fix, approved suggestion,
+    mark as reviewed, rule change). Documents still being read, or that failed, are left alone."""
+    doc = db.get(Document, document_id)
+    if doc is None or doc.status in (DocStatus.queued, DocStatus.processing, DocStatus.failed):
+        return
+    db.flush()
+    flagged = db.scalar(select(Invoice.id).where(Invoice.document_id == document_id, Invoice.needs_review.is_(True)).limit(1))
+    doc.status = DocStatus.needs_review if flagged or doc.error else DocStatus.completed
 
 
 def cross_check_candidates(db: Session, inv: Invoice) -> list[Invoice]:

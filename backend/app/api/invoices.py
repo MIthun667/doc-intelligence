@@ -10,7 +10,7 @@ from app.api.deps import get_queue
 from app.db import get_db
 from app.models import Correction, Document, Invoice
 from app.schemas import CorrectionIn, CorrectionOut, InvoiceDetail, InvoiceListItem
-from app.services import EDITABLE_FIELDS, revalidate, set_field
+from app.services import EDITABLE_FIELDS, refresh_document_status, revalidate, set_field
 
 router = APIRouter(prefix="/api", tags=["invoices"])
 
@@ -81,6 +81,7 @@ def correct_invoice(invoice_id: uuid.UUID, body: CorrectionIn, db: Session = Dep
         (inv.field_confidence or {}).pop(field, None)  # a human confirmed it
     inv.field_confidence = dict(inv.field_confidence or {})
     revalidate(db, inv)
+    refresh_document_status(db, inv.document_id)
     db.commit()
     return _load(db, invoice_id)
 
@@ -99,6 +100,7 @@ def decide_correction(correction_id: int, action: str, db: Session = Depends(get
         inv.field_confidence = {k: v for k, v in (inv.field_confidence or {}).items() if k != c.field}
         c.status = "applied"
         revalidate(db, inv)
+        refresh_document_status(db, inv.document_id)
     else:
         c.status = "rejected"
     db.commit()
@@ -114,6 +116,7 @@ def mark_reviewed(invoice_id: uuid.UUID, db: Session = Depends(get_db)):
     inv.needs_review = False
     inv.corrections.append(Correction(field="review", old_value="needs review", new_value="reviewed",
                                       source="user", evidence="Marked as reviewed", status="applied"))
+    refresh_document_status(db, inv.document_id)
     db.commit()
     return _load(db, invoice_id)
 
