@@ -82,7 +82,7 @@ def get_results(document_id: uuid.UUID, db: Session = Depends(get_db)):
 
 
 @router.get("/{document_id}/pages/{page_no}/image", responses={200: {"content": {"image/jpeg": {}}}})
-async def page_image(document_id: uuid.UUID, page_no: int, width: int = Query(1400, ge=200, le=2400),
+async def page_image(document_id: uuid.UUID, page_no: int, width: int = Query(1400, ge=100, le=2400),
                      db: Session = Depends(get_db)):
     """A page of the original document as JPEG, for the side-by-side preview."""
     doc = _get_doc(db, document_id)

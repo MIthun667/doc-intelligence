@@ -298,10 +298,27 @@ a.list-row:hover .list-title { color: var(--brand-strong); }
 .viewer-stage { flex: 1; overflow: auto; background: #eceeed; padding: 20px; display: flex; justify-content: center; align-items: flex-start; }
 .viewer-stage img { display: block; max-width: none; background: #fff; border-radius: 4px; box-shadow: 0 4px 18px rgba(20, 33, 30, .14); transition: width .15s; }
 .viewer-empty { margin: auto; color: var(--ink-3); text-align: center; }
-.thumbs { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); overflow-x: auto; }
+.strip { position: relative; border-top: 1px solid var(--line); }
+.thumbs { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+.thumbs::-webkit-scrollbar { display: none; }
+.strip-btn {
+  position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; margin-top: -16px;
+  border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(13, 21, 48, .15); transition: opacity .2s, background .2s, color .2s, border-color .2s;
+}
+.strip-btn:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+.strip-btn.left { left: 6px; }
+.strip-btn.right { right: 6px; }
+.strip-btn.hidden { opacity: 0; pointer-events: none; }
+/* fade the edge where more pages are hidden */
+.strip::before, .strip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 44px; z-index: 1; pointer-events: none; }
+.strip::before { left: 0; background: linear-gradient(90deg, var(--surface), transparent); }
+.strip::after { right: 0; background: linear-gradient(270deg, var(--surface), transparent); }
+.strip:has(.strip-btn.left.hidden)::before, .strip:has(.strip-btn.right.hidden)::after { display: none; }
 .thumb { flex-shrink: 0; width: 48px; height: 62px; border-radius: 5px; border: 2px solid transparent; padding: 0; background: var(--sunken); cursor: pointer; overflow: hidden; position: relative; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .thumb.active { border-color: var(--brand); }
+.thumb.in-invoice { border-color: var(--line-strong); }
 .thumb span { position: absolute; bottom: 2px; right: 3px; font-size: 10.5px; font-weight: 600; color: var(--ink-2); background: rgba(255, 255, 255, .9); padding: 0 3px; border-radius: 3px; }
 .invoice-switch { display: flex; gap: 6px; padding: 6px; overflow-x: auto; }
 .invoice-chip {
@@ -554,9 +571,28 @@ details.history ol { margin: 8px 0 0; padding-left: 18px; }
 .mini-table .num { text-align: right; }
 
 /* ================= overview rows: two even rows ================= */
-.overview-rows { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.overview-rows { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+/* Sections adapt to their own width (not the window's): in a narrow column the filter drops its "Show:" label
+   so the section title keeps its room. */
+.section { container-type: inline-size; }
+@container (max-width: 520px) {
+  .dd-prefix, .dd-icon { display: none; }
+  .section-head { padding-left: 6px; padding-right: 10px; }
+}
+@container (max-width: 400px) {
+  .section-count { display: none; }
+}
 .overview-rows .panel + .panel { margin-top: 0; }
 .overview-rows > .stack-16 { align-content: start; }
+/* Grid and flex items default to min-width: auto, so one long unbreakable line (e.g. a list of differing
+   fields) would widen its whole column past the screen. Let them shrink so text truncates with "…" instead. */
+.overview-rows > *, .stack-16 > *, .section, .section-body, .xrow, .xrow-summary, .xrow-toggle, .list-main, .metrics > * { min-width: 0; }
+.xrow-toggle > * { min-width: 0; }
+.section-head { min-width: 0; }
+.section-toggle { min-width: 0; }
+.section-toggle h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.section-tools { flex-shrink: 0; }
+.main, .content { min-width: 0; }
 @media (max-width: 1100px) { .overview-rows { grid-template-columns: 1fr; } }
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translateX(-50%); padding: 10px 18px; border-radius: 999px;

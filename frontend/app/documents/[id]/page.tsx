@@ -1,12 +1,14 @@
 "use client";
 import {
-  AlertCircle, AlertTriangle, ArrowLeft, Check, CheckCircle2, FileSpreadsheet, Minus, Plus, RotateCcw, Sparkles, X,
+  AlertCircle, AlertTriangle, ArrowLeft, Check, CheckCircle2, ChevronLeft, ChevronRight, FileSpreadsheet, Minus, Plus, RotateCcw,
+  Sparkles, X,
 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, use, useCallback, useEffect, useMemo, useState } from "react";
 import { AgentRun, RunList } from "@/components/AgentRuns";
 import { PageImage } from "@/components/PageImage";
+import { PageStrip } from "@/components/PageStrip";
 import { Empty, Notice, PageHeader, Pill, Progress } from "@/components/ui";
 import { Doc, Invoice, api, jsonBody } from "@/lib/api";
 import { FIELD_LABEL, STATUS, friendlyError, location, money, quantity } from "@/lib/format";
@@ -131,7 +133,9 @@ function Viewer({ doc, page, setPage, isSheet, highlight }:
   return (
     <section className="panel viewer" aria-label="Original document">
       <div className="viewer-bar">
-        <span className="panel-sub">Page {page} of {pages}</span>
+        <button className="btn btn-ghost btn-sm btn-icon" aria-label="Previous page" disabled={page <= 1} onClick={() => setPage(page - 1)}><ChevronLeft size={16} /></button>
+        <span className="panel-sub num">Page {page} of {pages}</span>
+        <button className="btn btn-ghost btn-sm btn-icon" aria-label="Next page" disabled={page >= pages} onClick={() => setPage(page + 1)}><ChevronRight size={16} /></button>
         <div style={{ flex: 1 }} />
         <button className="btn btn-ghost btn-sm btn-icon" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(50, z - 25))}><Minus size={16} /></button>
         <span className="panel-sub num" style={{ width: 42, textAlign: "center" }}>{zoom}%</span>
@@ -141,18 +145,7 @@ function Viewer({ doc, page, setPage, isSheet, highlight }:
         <PageImage docId={doc.id} page={page} width={1600} alt={`Page ${page} of ${doc.filename}`}
           style={{ width: `${zoom}%` }} />
       </div>
-      {pages > 1 && (
-        <div className="thumbs" role="tablist" aria-label="Pages">
-          {Array.from({ length: Math.min(pages, 60) }, (_, i) => i + 1).map((n) => (
-            <button key={n} role="tab" aria-selected={n === page} aria-label={`Page ${n}`}
-              className={`thumb ${n === page ? "active" : ""}`} style={inInvoice(n) && n !== page ? { borderColor: "var(--line-strong)" } : undefined}
-              onClick={() => setPage(n)}>
-              <PageImage docId={doc.id} page={n} width={160} alt="" />
-              <span>{n}</span>
-            </button>
-          ))}
-        </div>
-      )}
+      {pages > 1 && <PageStrip docId={doc.id} pages={pages} page={page} setPage={setPage} inInvoice={inInvoice} />}
     </section>
   );
 }
