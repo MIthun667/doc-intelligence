@@ -1,0 +1,97 @@
+[
+  {
+    "file": "acme_batch.pdf",
+    "invoices": [
+      {
+        "invoice_number": "ACM-2025-0141",
+        "invoice_date": "2025-04-02",
+        "supplier_name": "ACME Office Supplies Ltd",
+        "customer_name": "Globex Corporation",
+        "currency": "EUR",
+        "subtotal": "349.70",
+        "tax": "69.94",
+        "total": "419.64"
+      },
+      {
+        "invoice_number": "ACM-2025-0142",
+        "invoice_date": "2025-04-09",
+        "supplier_name": "ACME Office Supplies Ltd",
+        "customer_name": "Globex Corporation",
+        "currency": "EUR",
+        "subtotal": "4430.00",
+        "tax": "886.00",
+        "total": "5316.00"
+      },
+      {
+        "invoice_number": "ACM-2025-0150",
+        "invoice_date": "2025-04-21",
+        "supplier_name": "ACME Office Supplies Ltd",
+        "customer_name": "Globex Corporation",
+        "currency": "EUR",
+        "subtotal": "389.94",
+        "tax": "77.99",
+        "total": "467.93"
+      }
+    ]
+  },
+  {
+    "file": "scanned_initech.pdf",
+    "invoices": [
+      {
+        "invoice_number": "IT-88213",
+        "invoice_date": "2025-05-06",
+        "supplier_name": "Initech Hardware GmbH",
+        "customer_name": "Globex Corporation",
+        "currency": "EUR",
+        "subtotal": "768.60",
+        "tax": "146.03",
+        "total": "914.63"
+      }
+    ]
+  },
+  {
+    "file": "ledger.xlsx",
+    "invoices": [
+      {
+        "invoice_number": "ACM-2025-0141",
+        "invoice_date": "2025-04-02",
+        "supplier_name": "ACME Office Supplies Ltd",
+        "customer_name": null,
+        "currency": "EUR",
+        "subtotal": "349.70",
+        "tax": "69.94",
+        "total": "419.64"
+      },
+      {
+        "invoice_number": "ACM-2025-0142",
+        "invoice_date": "2025-04-09",
+        "supplier_name": "ACME Office Supplies Ltd",
+        "customer_name": null,
+        "currency": "EUR",
+        "subtotal": "4430.00",
+        "tax": "886.00",
+        "total": "5226.00"
+      },
+      {
+        "invoice_number": "ACM-2025-0150",
+        "invoice_date": "2025-04-21",
+        "supplier_name": "ACME Office Supplies Ltd",
+        "customer_name": null,
+        "currency": "EUR",
+        "subtotal": "389.94",
+        "tax": "77.99",
+        "total": "467.93"
+      },
+      {
+        "invoice_number": "IT-88213",
+        "invoice_date": "2025-05-06",
+        "supplier_name": "Initech Hardware GmbH",
+        "customer_name": null,
+        "currency": "EUR",
+        "subtotal": "768.60",
+        "tax": "146.03",
+        "total": "914.63"
+      }
+    ]
+  }
+]

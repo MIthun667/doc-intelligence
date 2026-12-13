@@ -1,0 +1,450 @@
+{
+  "summary": {
+    "run_at": "2026-12-13T08:01:05",
+    "model": "claude-opus-5-5",
+    "auth_mode": "oauth",
+    "documents": 3,
+    "success_rate": 1.0,
+    "failure_rate": 0.0,
+    "invoices": 8,
+    "invoice_exact_match": 1.0,
+    "field_accuracy": {
+      "invoice_number": 1.0,
+      "invoice_date": 1.0,
+      "supplier_name": 1.0,
+      "customer_name": 1.0,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0,
+      "currency": 1.0
+    },
+    "overall_field_accuracy": 1.0,
+    "hallucination_rate_on_absent_fields": 0.0,
+    "absent_field_slots": 4,
+    "invented_values": 0,
+    "fields_scored": 64,
+    "seconds_per_document": {
+      "mean": 8.001394527999915,
+      "median": 6.965215291000277,
+      "max": 16.992329604999668
+    }
+  },
+  "documents": [
+    {
+      "file": "acme_batch.pdf",
+      "type": "pdf",
+      "seconds": 16.99,
+      "error": null,
+      "predicted_invoices": 3,
+      "gold_invoices": 3,
+      "invoices": [
+        {
+          "gold": {
+            "invoice_number": "ACM-2025-0141",
+            "invoice_date": "2025-04-02",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": "Globex Corporation",
+            "currency": "EUR",
+            "subtotal": "349.70",
+            "tax": "69.94",
+            "total": "419.64"
+          },
+          "pred": {
+            "invoice_number": "ACM-2025-0141",
+            "invoice_date": "2025-04-02",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": "Globex Corporation",
+            "subtotal": 349.7,
+            "tax": 69.94,
+            "total": 419.64,
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "A4 copy paper, box of 5 reams",
+                "quantity": 10.0,
+                "unit_price": 24.5,
+                "amount": 245.0
+              },
+              {
+                "description": "Ballpoint pens, pack of 50",
+                "quantity": 4.0,
+                "unit_price": 12.0,
+                "amount": 48.0
+              },
+              {
+                "description": "Desk organiser",
+                "quantity": 3.0,
+                "unit_price": 18.9,
+                "amount": 56.7
+              }
+            ],
+            "page_start": 1,
+            "page_end": 1,
+            "uncertain_fields": [],
+            "notes": "VAT rate printed as 20%, which is unusual for an Irish supplier (standard rate 23%)."
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        },
+        {
+          "gold": {
+            "invoice_number": "ACM-2025-0142",
+            "invoice_date": "2025-04-09",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": "Globex Corporation",
+            "currency": "EUR",
+            "subtotal": "4430.00",
+            "tax": "886.00",
+            "total": "5316.00"
+          },
+          "pred": {
+            "invoice_number": "ACM-2025-0142",
+            "invoice_date": "2025-04-09",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": "Globex Corporation",
+            "subtotal": 4430.0,
+            "tax": 886.0,
+            "total": 5316.0,
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Ergonomic office chair, model E-100",
+                "quantity": 1.0,
+                "unit_price": 189.0,
+                "amount": 189.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-200",
+                "quantity": 1.0,
+                "unit_price": 249.0,
+                "amount": 249.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-300",
+                "quantity": 1.0,
+                "unit_price": 319.0,
+                "amount": 319.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-400",
+                "quantity": 1.0,
+                "unit_price": 359.0,
+                "amount": 359.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-500",
+                "quantity": 1.0,
+                "unit_price": 429.0,
+                "amount": 429.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-600",
+                "quantity": 1.0,
+                "unit_price": 469.0,
+                "amount": 469.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-700",
+                "quantity": 1.0,
+                "unit_price": 499.0,
+                "amount": 499.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-800",
+                "quantity": 1.0,
+                "unit_price": 529.0,
+                "amount": 529.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-900",
+                "quantity": 1.0,
+                "unit_price": 589.0,
+                "amount": 589.0
+              },
+              {
+                "description": "Ergonomic office chair, model E-1000",
+                "quantity": 1.0,
+                "unit_price": 649.0,
+                "amount": 649.0
+              },
+              {
+                "description": "Assembly service",
+                "quantity": 10.0,
+                "unit_price": 15.0,
+                "amount": 150.0
+              }
+            ],
+            "page_start": 2,
+            "page_end": 3,
+            "uncertain_fields": [],
+            "notes": "Line items add up to 4430.00, which matches the printed subtotal. The invoice runs across pages 2 and 3. 'VAT 20%' is printed, but Irish standard VAT is 23%."
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        },
+        {
+          "gold": {
+            "invoice_number": "ACM-2025-0150",
+            "invoice_date": "2025-04-21",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": "Globex Corporation",
+            "currency": "EUR",
+            "subtotal": "389.94",
+            "tax": "77.99",
+            "total": "467.93"
+          },
+          "pred": {
+            "invoice_number": "ACM-2025-0150",
+            "invoice_date": "2025-04-21",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": "Globex Corporation",
+            "subtotal": 389.94,
+            "tax": 77.99,
+            "total": 467.93,
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Printer toner, black",
+                "quantity": 6.0,
+                "unit_price": 64.99,
+                "amount": 389.94
+              }
+            ],
+            "page_start": 4,
+            "page_end": 4,
+            "uncertain_fields": [],
+            "notes": "VAT shown at 20%, which is unusual for Ireland (standard rate is 23%)."
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        }
+      ]
+    },
+    {
+      "file": "scanned_initech.pdf",
+      "type": "pdf",
+      "seconds": 6.97,
+      "error": null,
+      "predicted_invoices": 1,
+      "gold_invoices": 1,
+      "invoices": [
+        {
+          "gold": {
+            "invoice_number": "IT-88213",
+            "invoice_date": "2025-05-06",
+            "supplier_name": "Initech Hardware GmbH",
+            "customer_name": "Globex Corporation",
+            "currency": "EUR",
+            "subtotal": "768.60",
+            "tax": "146.03",
+            "total": "914.63"
+          },
+          "pred": {
+            "invoice_number": "IT-88213",
+            "invoice_date": "2025-05-06",
+            "supplier_name": "Initech Hardware GmbH",
+            "customer_name": "Globex Corporation",
+            "subtotal": 768.6,
+            "tax": 146.03,
+            "total": 914.63,
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "27 Inch monitor",
+                "quantity": 2.0,
+                "unit_price": 219.0,
+                "amount": 438.0
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": 2.0,
+                "unit_price": 145.5,
+                "amount": 291.0
+              },
+              {
+                "description": "HDMI cable 2m",
+                "quantity": 4.0,
+                "unit_price": null,
+                "amount": 39.6
+              }
+            ],
+            "page_start": 1,
+            "page_end": 1,
+            "uncertain_fields": [
+              "line_items[2].unit_price"
+            ],
+            "notes": "HDMI cable unit price printed as '980', likely OCR error (decimal point missing); left null."
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        }
+      ]
+    },
+    {
+      "file": "ledger.xlsx",
+      "type": "xlsx",
+      "seconds": 0.05,
+      "error": null,
+      "predicted_invoices": 4,
+      "gold_invoices": 4,
+      "invoices": [
+        {
+          "gold": {
+            "invoice_number": "ACM-2025-0141",
+            "invoice_date": "2025-04-02",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": null,
+            "currency": "EUR",
+            "subtotal": "349.70",
+            "tax": "69.94",
+            "total": "419.64"
+          },
+          "pred": {
+            "invoice_number": "ACM-2025-0141",
+            "invoice_date": "2025-04-02",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "subtotal": "349.7",
+            "tax": "69.94",
+            "total": "419.64",
+            "currency": "EUR"
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        },
+        {
+          "gold": {
+            "invoice_number": "ACM-2025-0142",
+            "invoice_date": "2025-04-09",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": null,
+            "currency": "EUR",
+            "subtotal": "4430.00",
+            "tax": "886.00",
+            "total": "5226.00"
+          },
+          "pred": {
+            "invoice_number": "ACM-2025-0142",
+            "invoice_date": "2025-04-09",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "subtotal": "4430",
+            "tax": "886",
+            "total": "5226",
+            "currency": "EUR"
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        },
+        {
+          "gold": {
+            "invoice_number": "ACM-2025-0150",
+            "invoice_date": "2025-04-21",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "customer_name": null,
+            "currency": "EUR",
+            "subtotal": "389.94",
+            "tax": "77.99",
+            "total": "467.93"
+          },
+          "pred": {
+            "invoice_number": "ACM-2025-0150",
+            "invoice_date": "2025-04-21",
+            "supplier_name": "ACME Office Supplies Ltd",
+            "subtotal": "389.94",
+            "tax": "77.99",
+            "total": "467.93",
+            "currency": "EUR"
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        },
+        {
+          "gold": {
+            "invoice_number": "IT-88213",
+            "invoice_date": "2025-05-06",
+            "supplier_name": "Initech Hardware GmbH",
+            "customer_name": null,
+            "currency": "EUR",
+            "subtotal": "768.60",
+            "tax": "146.03",
+            "total": "914.63"
+          },
+          "pred": {
+            "invoice_number": "IT-88213",
+            "invoice_date": "2025-05-06",
+            "supplier_name": "Initech Hardware GmbH",
+            "subtotal": "768.6",
+            "tax": "146.03",
+            "total": "914.63",
+            "currency": "EUR"
+          },
+          "fields_correct": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          }
+        }
+      ]
+    }
+  ]
+}

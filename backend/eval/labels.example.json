@@ -1,0 +1,32 @@
+[
+  {
+    "file": "acme_inv_1001.pdf",
+    "invoices": [
+      {
+        "invoice_number": "INV-1001",
+        "invoice_date": "2025-03-14",
+        "supplier_name": "ACME Supplies Ltd",
+        "customer_name": "Globex Corp",
+        "subtotal": "120.00",
+        "tax": "24.00",
+        "total": "144.00",
+        "currency": "EUR"
+      }
+    ]
+  },
+  {
+    "file": "blurry_receipt.jpg",
+    "invoices": [
+      {
+        "invoice_number": null,
+        "invoice_date": "2025-02-01",
+        "supplier_name": "Corner Cafe",
+        "customer_name": null,
+        "subtotal": null,
+        "tax": null,
+        "total": "8.40",
+        "currency": "GBP"
+      }
+    ]
+  }
+]
