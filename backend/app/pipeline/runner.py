@@ -17,14 +17,15 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import Chunk, DocStatus, Document, Invoice, Job, Page
-from app.pipeline import embed, extract, ocr, pdf_text, segment, spreadsheet
+from app.pipeline import consensus, embed, extract, ocr, page_images, pdf_text, segment, spreadsheet
 from app.pipeline.ingest import CorruptFileError
 from app.pipeline.validate import normalize_invoice_number
-from app.services import add_line_items, cross_check_candidates, ensure_cross_check, revalidate, to_decimal
+from app.services import add_line_items, cross_check_candidates, ensure_cross_check, revalidate, set_field, to_decimal
 
 log = logging.getLogger(__name__)
 EXTRACT_CONCURRENCY = 4
 PAGE_COMMIT_BATCH = 25
+MAX_IMAGES_PER_CALL = 4
 
 
 class PipelineError(RuntimeError):
@@ -108,7 +109,8 @@ def extract_text(db: Session, doc: Document) -> None:
 
 # ---------------- stage 2: extract ----------------
 
-def _store_llm_invoice(db: Session, doc: Document, inv_data) -> Invoice:
+def _store_llm_invoice(db: Session, doc: Document, inv_data, confidence: dict | None = None,
+                       disputes: dict | None = None) -> Invoice:
     data = inv_data.model_dump()
     inv = Invoice(
         document_id=doc.id, source="llm", page_start=data["page_start"], page_end=data["page_end"],
@@ -116,8 +118,8 @@ def _store_llm_invoice(db: Session, doc: Document, inv_data) -> Invoice:
         invoice_date=data["invoice_date"], supplier_name=data["supplier_name"], customer_name=data["customer_name"],
         subtotal=to_decimal(data["subtotal"]), tax=to_decimal(data["tax"]), total=to_decimal(data["total"]),
         currency=(data["currency"] or None) and data["currency"].upper(),
-        field_confidence={f: "uncertain" for f in data["uncertain_fields"]},
-        raw_extraction=data,
+        field_confidence=confidence if confidence is not None else {f: "uncertain" for f in data["uncertain_fields"]},
+        raw_extraction={**data, "disputes": disputes or {}},
     )
     add_line_items(inv, data["line_items"])
     db.add(inv)
@@ -143,13 +145,49 @@ def extract_structured(db: Session, doc: Document) -> list[Invoice]:
         db.commit()
         return invoices
 
-    pages = [(p.page_no, p.text) for p in sorted(doc.pages, key=lambda p: p.page_no) if p.text.strip()]
+    ordered = sorted(doc.pages, key=lambda p: p.page_no)
+    scanned = {p.page_no for p in ordered if p.method in ("ocr", "vision")}
+    pages = [(p.page_no, p.text) for p in ordered if p.text.strip() or p.page_no in scanned]
     segments = segment.segment_pages(pages)
     by_no = dict(pages)
     seg_pages = [[(n, by_no[n]) for n in range(sg.page_start, sg.page_end + 1) if n in by_no] for sg in segments]
+
+    def scans_for(sp) -> list[tuple[int, bytes]]:
+        """Page images for the scanned pages of a segment, so Claude can correct OCR errors."""
+        out = []
+        for n, _ in sp:
+            if n in scanned and len(out) < MAX_IMAGES_PER_CALL:
+                try:
+                    out.append((n, page_images.render_page(doc.storage_path, doc.file_type, n)))
+                except Exception as e:  # a missing image just means text-only extraction
+                    log.warning("No image for page %s: %s", n, e)
+        return out
+
+    settings = get_settings()
+
+    def read_segment(sp):
+        """One pass, or two independent passes merged field by field (double extraction)."""
+        imgs = scans_for(sp)
+        if not settings.dual_extraction:
+            first = extract.extract_invoices(sp, images=imgs)
+            return [(inv, {f: consensus.UNCERTAIN for f in inv.uncertain_fields}, {}) for inv in first.invoices]
+        with ThreadPoolExecutor(max_workers=2) as two:
+            fa = two.submit(extract.extract_invoices, sp, None, imgs, settings.extraction_model)
+            fb = two.submit(extract.extract_invoices, sp, None, imgs, settings.second_pass_model)
+            first = fa.result()
+            try:
+                second = fb.result().invoices
+            except Exception as e:  # second opinion unavailable: every field counts as a single reading
+                log.warning("Second pass failed for pages %s-%s: %s", sp[0][0], sp[-1][0], e)
+                second = []
+        if not second:
+            return [consensus.merge(inv, None) for inv in first.invoices]
+        return [consensus.merge(a, b) if a is not None else consensus.merge(b, None)
+                for a, b in consensus.pair(first.invoices, second)]
+
     def safe_extract(sp):
         try:
-            return extract.extract_invoices(sp), None
+            return read_segment(sp), None
         except Exception as e:  # one bad segment must not sink a 1000-page document
             log.warning("Extraction failed for pages %s-%s: %s", sp[0][0], sp[-1][0], e)
             return None, f"pages {sp[0][0]}-{sp[-1][0]}: {type(e).__name__}: {e}"
@@ -160,8 +198,8 @@ def extract_structured(db: Session, doc: Document) -> list[Invoice]:
             if err:
                 failures.append(err)
             else:
-                for inv_data in result.invoices:
-                    invoices.append(_store_llm_invoice(db, doc, inv_data))
+                for inv_data, confidence, disputes in result:
+                    invoices.append(_store_llm_invoice(db, doc, inv_data, confidence, disputes))
             done += 1
             _set_progress(db, doc, 0.5 + 0.3 * done / max(1, len(seg_pages)))
     if failures and len(failures) == len(seg_pages):
@@ -172,7 +210,43 @@ def extract_structured(db: Session, doc: Document) -> list[Invoice]:
     return invoices
 
 
-# ---------------- stage 3-5 ----------------
+# ---------------- stage 3: verify (referee) ----------------
+
+REFEREE_CONCURRENCY = 3
+
+
+def verify_disputes(db: Session, invoices: list[Invoice]) -> None:
+    """Send fields the two passes disagreed on to the referee agent, which reads the original page."""
+    from app.agent.verifier import referee
+
+    todo = [i for i in invoices if i.source == "llm" and (i.raw_extraction or {}).get("disputes")]
+    if not todo:
+        return
+    jobs = [(i.id, i.document_id, (i.page_start or 1, i.page_end or i.page_start or 1),
+             i.raw_extraction["disputes"], i.invoice_number) for i in todo]
+
+    def settle(job):
+        inv_id, doc_id, pages, disputes, number = job
+        try:
+            return inv_id, referee(doc_id, inv_id, pages, disputes, number), None
+        except Exception as e:
+            log.warning("Referee failed for invoice %s: %s", inv_id, e)
+            return inv_id, {}, str(e)
+
+    with ThreadPoolExecutor(max_workers=REFEREE_CONCURRENCY) as pool:
+        for inv_id, decisions, err in pool.map(settle, jobs):
+            inv = db.get(Invoice, inv_id)
+            conf = dict(inv.field_confidence or {})
+            for field, d in decisions.items():
+                if d.get("sure"):
+                    set_field(inv, field, d.get("value"))
+                    conf[field] = consensus.REFEREE
+            inv.field_confidence = conf
+            inv.raw_extraction = {**(inv.raw_extraction or {}), "referee": decisions, "referee_error": err}
+    db.commit()
+
+
+# ---------------- stage 4-6 ----------------
 
 def validate_all(db: Session, invoices: list[Invoice]) -> None:
     for inv in invoices:
@@ -230,6 +304,9 @@ def process_document(document_id: uuid.UUID, attempt: int = 1) -> list[uuid.UUID
         db.refresh(doc)
         with stage(db, doc, "extract", attempt):
             invoices = extract_structured(db, doc)
+        if get_settings().dual_extraction and doc.file_type not in ("csv", "xlsx", "xls"):
+            with stage(db, doc, "verify", attempt):
+                verify_disputes(db, invoices)
         with stage(db, doc, "validate", attempt):
             validate_all(db, invoices)
         try:

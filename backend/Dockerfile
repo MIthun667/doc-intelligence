@@ -11,5 +11,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')"
 
 COPY . .
-RUN useradd -m appuser && mkdir -p /data/uploads && chown -R appuser /data /app
+RUN useradd -m appuser && mkdir -p /data/uploads && chown -R appuser /data /app /tmp/fastembed_cache
 USER appuser

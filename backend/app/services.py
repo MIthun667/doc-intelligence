@@ -71,7 +71,7 @@ def revalidate(db: Session, inv: Invoice, uncertain_fields: list[str] | None = N
     if uncertain_fields is None:
         uncertain_fields = [f for f, c in (inv.field_confidence or {}).items() if c == "uncertain"]
     issues = validate_invoice(invoice_as_dict(inv), items, tol, uncertain_fields,
-                              not_recorded(inv)) + duplicate_issues(db, inv)
+                              not_recorded(inv), inv.field_confidence or {}) + duplicate_issues(db, inv)
     inv.issues.clear()
     inv.issues.extend(ValidationIssue(rule=i.rule, severity=i.severity, field=i.field, message=i.message)
                       for i in issues)

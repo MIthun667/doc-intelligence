@@ -1,0 +1,1322 @@
+[
+ {
+  "file": "synthetic_000.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10013",
+    "invoice_date": "2025-02-16",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "3301.19",
+    "tax": null,
+    "total": "3301.19",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_001.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10018",
+    "invoice_date": "2025-06-10",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "2569.27",
+    "tax": "462.47",
+    "total": "3031.74",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_002.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10026",
+    "invoice_date": "2025-08-17",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Globex Corporation",
+    "subtotal": "1085.35",
+    "tax": "65.12",
+    "total": "1150.47",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_003.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10033",
+    "invoice_date": "2025-03-12",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "1292.10",
+    "tax": "258.42",
+    "total": "1550.52",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_004.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10036",
+    "invoice_date": "2025-07-09",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Globex Corporation",
+    "subtotal": "49.90",
+    "tax": "4.12",
+    "total": "54.02",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_005.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10048",
+    "invoice_date": "2025-09-28",
+    "supplier_name": "Orchard Cleaning Supplies",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "14573.15",
+    "tax": "874.39",
+    "total": "15447.54",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_006.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10055",
+    "invoice_date": "2025-04-25",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "549.28",
+    "tax": "32.96",
+    "total": "582.24",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_007.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10057",
+    "invoice_date": "2025-07-06",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": null,
+    "subtotal": "904.08",
+    "tax": "54.24",
+    "total": "958.32",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_008.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10066",
+    "invoice_date": "2025-04-13",
+    "supplier_name": "Vantage IT Services",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "4009.87",
+    "tax": "801.97",
+    "total": "4811.84",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_009.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10070",
+    "invoice_date": "2025-04-10",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": "Stark Industrial Group",
+    "subtotal": "9161.81",
+    "tax": "549.71",
+    "total": "9711.52",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_010.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10083",
+    "invoice_date": "2025-03-19",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "1722.99",
+    "tax": null,
+    "total": "1722.99",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_011.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10084",
+    "invoice_date": "2025-01-30",
+    "supplier_name": "Brightline Office Supply",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "2628.20",
+    "tax": "604.49",
+    "total": "3232.69",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_012.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10096",
+    "invoice_date": "2025-09-02",
+    "supplier_name": "Orchard Cleaning Supplies",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "571.92",
+    "tax": "131.54",
+    "total": "703.46",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_013.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10098",
+    "invoice_date": "2025-08-04",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "5234.91",
+    "tax": "994.63",
+    "total": "6229.54",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_014.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10109",
+    "invoice_date": "2025-08-02",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": "Globex Corporation",
+    "subtotal": "10168.33",
+    "tax": "2033.67",
+    "total": "12202.00",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_015.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10112",
+    "invoice_date": "2025-01-10",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Stark Industrial Group",
+    "subtotal": "121.61",
+    "tax": "21.89",
+    "total": "143.50",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_016.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10119",
+    "invoice_date": "2025-11-22",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": null,
+    "subtotal": "2216.76",
+    "tax": "182.88",
+    "total": "2399.64",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_017.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10127",
+    "invoice_date": "2025-06-18",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "11368.42",
+    "tax": "2614.74",
+    "total": "13983.16",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_018.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10135",
+    "invoice_date": "2025-10-28",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": null,
+    "subtotal": "613.81",
+    "tax": null,
+    "total": "613.81",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_019.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10146",
+    "invoice_date": "2025-11-13",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "482.40",
+    "tax": null,
+    "total": "482.40",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_020.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10147",
+    "invoice_date": "2025-11-12",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "2988.74",
+    "tax": "537.97",
+    "total": "3526.71",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_021.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10157",
+    "invoice_date": "2025-10-09",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "2639.48",
+    "tax": "527.90",
+    "total": "3167.38",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_022.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10167",
+    "invoice_date": "2025-10-29",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": null,
+    "subtotal": "4203.21",
+    "tax": "966.74",
+    "total": "5169.95",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_023.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10168",
+    "invoice_date": "2025-07-11",
+    "supplier_name": "Vantage IT Services",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "418.88",
+    "tax": "83.78",
+    "total": "502.66",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_024.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10177",
+    "invoice_date": "2025-08-30",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "3327.89",
+    "tax": null,
+    "total": "3327.89",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_025.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10185",
+    "invoice_date": "2025-08-20",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": "Stark Industrial Group",
+    "subtotal": "824.48",
+    "tax": "148.41",
+    "total": "972.89",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_026.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10191",
+    "invoice_date": "2025-09-26",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "1388.66",
+    "tax": "319.39",
+    "total": "1708.05",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_027.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10197",
+    "invoice_date": "2025-08-18",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "4757.01",
+    "tax": "713.55",
+    "total": "5470.56",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_028.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10207",
+    "invoice_date": "2025-06-05",
+    "supplier_name": "Vantage IT Services",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "69.92",
+    "tax": "12.59",
+    "total": "82.51",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_029.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10212",
+    "invoice_date": "2025-10-03",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Stark Industrial Group",
+    "subtotal": "126.69",
+    "tax": null,
+    "total": "126.69",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_030.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10222",
+    "invoice_date": "2025-04-27",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "247.98",
+    "tax": "37.20",
+    "total": "285.18",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_031.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10228",
+    "invoice_date": "2025-06-01",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": null,
+    "subtotal": "75.09",
+    "tax": "6.19",
+    "total": "81.28",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_032.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10237",
+    "invoice_date": "2025-01-17",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "422.88",
+    "tax": "34.89",
+    "total": "457.77",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_033.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10238",
+    "invoice_date": "2025-06-08",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "55.65",
+    "tax": "10.57",
+    "total": "66.22",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_034.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10251",
+    "invoice_date": "2025-03-19",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "10276.49",
+    "tax": "2055.30",
+    "total": "12331.79",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_035.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10258",
+    "invoice_date": "2025-01-19",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": null,
+    "subtotal": "18037.94",
+    "tax": "1082.28",
+    "total": "19120.22",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_036.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10261",
+    "invoice_date": "2025-10-26",
+    "supplier_name": "Orchard Cleaning Supplies",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "40.68",
+    "tax": "8.14",
+    "total": "48.82",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_037.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10267",
+    "invoice_date": "2025-06-17",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "330.69",
+    "tax": "49.60",
+    "total": "380.29",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_038.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10278",
+    "invoice_date": "2025-07-22",
+    "supplier_name": "Orchard Cleaning Supplies",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "1537.80",
+    "tax": null,
+    "total": "1537.80",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_039.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10284",
+    "invoice_date": "2025-03-25",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": null,
+    "subtotal": "660.09",
+    "tax": "125.42",
+    "total": "785.51",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_00.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10292",
+    "invoice_date": "2025-11-14",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "991.44",
+    "tax": null,
+    "total": "991.44",
+    "currency": "MYR"
+   },
+   {
+    "invoice_number": "INV-10299",
+    "invoice_date": "2025-10-15",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "1243.52",
+    "tax": null,
+    "total": "1243.52",
+    "currency": "BDT"
+   },
+   {
+    "invoice_number": "SI/10302",
+    "invoice_date": "2025-06-29",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "14126.54",
+    "tax": null,
+    "total": "14126.54",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_01.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "SI/10314",
+    "invoice_date": "2025-09-29",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": null,
+    "subtotal": "2018.76",
+    "tax": null,
+    "total": "2018.76",
+    "currency": "EUR"
+   },
+   {
+    "invoice_number": "10316",
+    "invoice_date": "2025-10-26",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "4773.36",
+    "tax": "716.00",
+    "total": "5489.36",
+    "currency": "BDT"
+   },
+   {
+    "invoice_number": "BL-2025-10326",
+    "invoice_date": "2025-10-15",
+    "supplier_name": "Orchard Cleaning Supplies",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "237.87",
+    "tax": "45.20",
+    "total": "283.07",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_02.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10329",
+    "invoice_date": "2025-03-23",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": null,
+    "subtotal": "2.53",
+    "tax": "0.48",
+    "total": "3.01",
+    "currency": "EUR"
+   },
+   {
+    "invoice_number": "INV-10339",
+    "invoice_date": "2025-09-02",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "8749.30",
+    "tax": "1312.39",
+    "total": "10061.69",
+    "currency": "BDT"
+   },
+   {
+    "invoice_number": "BL-2025-10346",
+    "invoice_date": "2025-07-14",
+    "supplier_name": "Orchard Cleaning Supplies",
+    "customer_name": "Globex Corporation",
+    "subtotal": "9553.53",
+    "tax": "2197.31",
+    "total": "11750.84",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_03.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10350",
+    "invoice_date": "2025-06-26",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "337.94",
+    "tax": "27.88",
+    "total": "365.82",
+    "currency": "USD"
+   },
+   {
+    "invoice_number": "INV-10363",
+    "invoice_date": "2025-04-13",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "531.32",
+    "tax": "95.64",
+    "total": "626.96",
+    "currency": "INR"
+   },
+   {
+    "invoice_number": "INV-10366",
+    "invoice_date": "2025-06-22",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "458.84",
+    "tax": "105.53",
+    "total": "564.37",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_04.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10371",
+    "invoice_date": "2025-01-28",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": null,
+    "subtotal": "5762.09",
+    "tax": "1037.18",
+    "total": "6799.27",
+    "currency": "INR"
+   },
+   {
+    "invoice_number": "BL-2025-10384",
+    "invoice_date": "2025-11-22",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "5716.10",
+    "tax": null,
+    "total": "5716.10",
+    "currency": "INR"
+   },
+   {
+    "invoice_number": "10391",
+    "invoice_date": "2025-06-28",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "2492.08",
+    "tax": "448.57",
+    "total": "2940.65",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_05.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10392",
+    "invoice_date": "2025-06-02",
+    "supplier_name": "Vantage IT Services",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "9224.05",
+    "tax": "760.98",
+    "total": "9985.03",
+    "currency": "USD"
+   },
+   {
+    "invoice_number": "BL-2025-10404",
+    "invoice_date": "2025-01-03",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "6519.28",
+    "tax": "1303.86",
+    "total": "7823.14",
+    "currency": "GBP"
+   },
+   {
+    "invoice_number": "INV-10410",
+    "invoice_date": "2025-08-05",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "1677.67",
+    "tax": "100.66",
+    "total": "1778.33",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_06.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10417",
+    "invoice_date": "2025-10-06",
+    "supplier_name": "Bluepeak Packaging Co",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "1035.30",
+    "tax": null,
+    "total": "1035.30",
+    "currency": "MYR"
+   },
+   {
+    "invoice_number": "10422",
+    "invoice_date": "2025-08-29",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "12709.24",
+    "tax": "762.55",
+    "total": "13471.79",
+    "currency": "MYR"
+   },
+   {
+    "invoice_number": "SI/10433",
+    "invoice_date": "2025-07-17",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": null,
+    "subtotal": "4483.12",
+    "tax": "806.96",
+    "total": "5290.08",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_07.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "INV-10435",
+    "invoice_date": "2025-08-03",
+    "supplier_name": "Vantage IT Services",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "6070.42",
+    "tax": "1092.68",
+    "total": "7163.10",
+    "currency": "INR"
+   },
+   {
+    "invoice_number": "BL-2025-10447",
+    "invoice_date": "2025-02-18",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": "Globex Corporation",
+    "subtotal": "203.77",
+    "tax": "36.68",
+    "total": "240.45",
+    "currency": "INR"
+   },
+   {
+    "invoice_number": "INV-10450",
+    "invoice_date": "2025-04-15",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "1897.25",
+    "tax": "360.48",
+    "total": "2257.73",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_08.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "10458",
+    "invoice_date": "2025-01-08",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "8549.69",
+    "tax": "1624.44",
+    "total": "10174.13",
+    "currency": "EUR"
+   },
+   {
+    "invoice_number": "INV-10462",
+    "invoice_date": "2025-01-27",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "6030.12",
+    "tax": "1386.93",
+    "total": "7417.05",
+    "currency": "EUR"
+   },
+   {
+    "invoice_number": "BL-2025-10471",
+    "invoice_date": "2025-08-02",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "3896.76",
+    "tax": "321.48",
+    "total": "4218.24",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "synthetic_batch_09.pdf",
+  "source": "synthetic",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10477",
+    "invoice_date": "2025-11-04",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Riverside Clinics",
+    "subtotal": "1357.40",
+    "tax": "271.48",
+    "total": "1628.88",
+    "currency": "GBP"
+   },
+   {
+    "invoice_number": "INV-10488",
+    "invoice_date": "2025-04-30",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "2688.66",
+    "tax": "483.96",
+    "total": "3172.62",
+    "currency": "INR"
+   },
+   {
+    "invoice_number": "10491",
+    "invoice_date": "2025-09-25",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": "Stark Industrial Group",
+    "subtotal": "2400.31",
+    "tax": "432.06",
+    "total": "2832.37",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_000.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10497",
+    "invoice_date": "2025-09-23",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "1487.92",
+    "tax": "282.70",
+    "total": "1770.62",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_001.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10508",
+    "invoice_date": "2025-04-21",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": "Pioneer Home Care",
+    "subtotal": "18509.40",
+    "tax": "4257.16",
+    "total": "22766.56",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_002.pdf",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10517",
+    "invoice_date": "2025-05-27",
+    "supplier_name": "Harbor & Pine Stationers",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "5599.07",
+    "tax": "1007.83",
+    "total": "6606.90",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_003.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "10522",
+    "invoice_date": "2025-10-11",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "5765.07",
+    "tax": "345.90",
+    "total": "6110.97",
+    "currency": "MYR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_004.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "SI/10531",
+    "invoice_date": "2025-04-09",
+    "supplier_name": "Delta Facilities Services",
+    "customer_name": "Globex Corporation",
+    "subtotal": "3931.18",
+    "tax": "324.32",
+    "total": "4255.50",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "scanned_005.pdf",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "SI/10533",
+    "invoice_date": "2025-08-24",
+    "supplier_name": "Vantage IT Services",
+    "customer_name": "Globex Corporation",
+    "subtotal": "279.78",
+    "tax": "50.36",
+    "total": "330.14",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_006.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10542",
+    "invoice_date": "2025-08-20",
+    "supplier_name": "Lumen Print House",
+    "customer_name": "Globex Corporation",
+    "subtotal": "2762.58",
+    "tax": "227.91",
+    "total": "2990.49",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "scanned_007.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10551",
+    "invoice_date": "2025-04-20",
+    "supplier_name": "Brightline Office Supply",
+    "customer_name": null,
+    "subtotal": "1107.53",
+    "tax": "254.73",
+    "total": "1362.26",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_008.pdf",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "SI/10557",
+    "invoice_date": "2025-07-02",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "114.24",
+    "tax": "17.14",
+    "total": "131.38",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "scanned_009.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10563",
+    "invoice_date": "2025-05-22",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Umbrella Health Ltd",
+    "subtotal": "2319.25",
+    "tax": "440.66",
+    "total": "2759.91",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_010.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10567",
+    "invoice_date": "2025-03-04",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Wayne Logistics",
+    "subtotal": "3057.31",
+    "tax": "580.89",
+    "total": "3638.20",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_011.pdf",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "10576",
+    "invoice_date": "2025-11-24",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "154.70",
+    "tax": "35.58",
+    "total": "190.28",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_012.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10584",
+    "invoice_date": "2025-03-03",
+    "supplier_name": "Northwind Traders Ltd",
+    "customer_name": null,
+    "subtotal": "6521.50",
+    "tax": "1239.09",
+    "total": "7760.59",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_013.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10589",
+    "invoice_date": "2025-01-24",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Initrode Holdings",
+    "subtotal": "8680.24",
+    "tax": "1302.04",
+    "total": "9982.28",
+    "currency": "BDT"
+   }
+  ]
+ },
+ {
+  "file": "scanned_014.pdf",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "SI/10596",
+    "invoice_date": "2025-07-06",
+    "supplier_name": "Summit Hardware Depot",
+    "customer_name": "Globex Corporation",
+    "subtotal": "4513.15",
+    "tax": "857.50",
+    "total": "5370.65",
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_015.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10607",
+    "invoice_date": "2025-11-18",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": "Stark Industrial Group",
+    "subtotal": "11767.34",
+    "tax": null,
+    "total": "11767.34",
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "file": "scanned_016.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "10611",
+    "invoice_date": "2025-06-14",
+    "supplier_name": "Kestrel Logistics GmbH",
+    "customer_name": null,
+    "subtotal": "3228.46",
+    "tax": "645.69",
+    "total": "3874.15",
+    "currency": "GBP"
+   }
+  ]
+ },
+ {
+  "file": "scanned_017.pdf",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10618",
+    "invoice_date": "2025-03-10",
+    "supplier_name": "Cobalt Catering Ltd",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "6378.68",
+    "tax": "1148.16",
+    "total": "7526.84",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_018.jpg",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "INV-10624",
+    "invoice_date": "2025-05-17",
+    "supplier_name": "Meridian Tech Solutions",
+    "customer_name": "Globex Corporation",
+    "subtotal": "7897.50",
+    "tax": "1421.55",
+    "total": "9319.05",
+    "currency": "INR"
+   }
+  ]
+ },
+ {
+  "file": "scanned_019.png",
+  "source": "synthetic-scan",
+  "invoices": [
+   {
+    "invoice_number": "BL-2025-10631",
+    "invoice_date": "2025-06-29",
+    "supplier_name": "Brightline Office Supply",
+    "customer_name": "Acorn Care Services",
+    "subtotal": "734.48",
+    "tax": "139.55",
+    "total": "874.03",
+    "currency": "EUR"
+   }
+  ]
+ }
+]

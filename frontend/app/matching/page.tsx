@@ -1,8 +1,8 @@
 "use client";
-import { GitCompareArrows, Sparkles } from "lucide-react";
+import { ArrowLeftRight, GitCompareArrows, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Empty, Notice, PageHeader, Pill } from "@/components/ui";
+import { Empty, Notice, PageHeader, Pill, Skeletons } from "@/components/ui";
 import { api } from "@/lib/api";
 import { CAUSE, FIELD_LABEL, MATCH_STATUS, money } from "@/lib/format";
 
@@ -48,7 +48,7 @@ export default function MatchingPage() {
         </div>
 
         {rows === null && !error ? (
-          <div className="panel-body stack">{[0, 1].map((i) => <div key={i} className="skeleton" />)}</div>
+          <Skeletons rows={2} />
         ) : shown.length === 0 ? (
           <Empty icon={<GitCompareArrows size={22} />} title={rows?.length ? "No differences found" : "Nothing to compare yet"}>
             {rows?.length ? `All ${matched} matched invoices agree.` : "Upload an invoice and the ledger it appears in, and we'll compare them."}
@@ -64,7 +64,7 @@ function SideBox({ label, side }: { label: string; side: Side | null }) {
   return (
     <div className="compare-side">
       <div className="cell-sub">{label}</div>
-      <Link href={`/documents/${side.document_id}?invoice=${side.invoice_id}`} className="cell-title">{side.filename}</Link>
+      <Link href={`/documents/${side.document_id}?invoice=${side.invoice_id}`} className="cell-title link" style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{side.filename}</Link>
       <div className="cell-sub">{side.location}</div>
       <div className="diff-value" style={{ marginTop: 6 }}>{money(side.total, side.currency)}</div>
     </div>
@@ -76,17 +76,18 @@ function MatchRow({ m }: { m: Match }) {
   const currency = m.a?.currency ?? m.b?.currency;
   const fmt = (field: string, v: string | null) => (v == null ? "Not shown" : MONEY.has(field) ? money(v, currency) : v);
   return (
-    <div className="panel-body" style={{ borderBottom: "1px solid var(--line)" }}>
+    <div className="match">
       <div className="row">
         <h2>Invoice {m.a?.invoice_number ?? m.b?.invoice_number ?? "?"}</h2>
         <Pill tone={status.tone}>{status.label}</Pill>
       </div>
       <div className="compare">
         <SideBox label="First file" side={m.a} />
+        <span className="compare-vs"><ArrowLeftRight size={16} aria-hidden /></span>
         <SideBox label="Second file" side={m.b} />
       </div>
       {m.diffs.length > 0 && (
-        <table className="table" style={{ border: "1px solid var(--line)", borderRadius: 6 }}>
+        <table className="lines">
           <thead><tr><th>Field</th><th className="num">{m.a?.filename ?? "First file"}</th><th className="num">{m.b?.filename ?? "Second file"}</th><th>Likely reason</th></tr></thead>
           <tbody>
             {m.diffs.map((d, i) => (
@@ -101,9 +102,9 @@ function MatchRow({ m }: { m: Match }) {
         </table>
       )}
       {m.agent_summary && m.status !== "match" && (
-        <div className="row" style={{ alignItems: "flex-start", marginTop: 12, gap: 10 }}>
-          <Sparkles size={16} style={{ color: "var(--brand)", marginTop: 2, flexShrink: 0 }} aria-label="AI explanation" />
-          <p style={{ margin: 0, color: "var(--ink-2)", maxWidth: "80ch" }}>{m.agent_summary}</p>
+        <div className="ai-note">
+          <Sparkles size={16} aria-label="AI explanation" />
+          <p style={{ maxWidth: "80ch" }}>{m.agent_summary}</p>
         </div>
       )}
     </div>

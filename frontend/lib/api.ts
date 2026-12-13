@@ -31,6 +31,17 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return res.json();
 }
 
+/** Fetch a binary resource (page images) with the same auth headers and return an object URL. */
+export async function apiBlobUrl(path: string): Promise<string> {
+  const res = await fetch(`${API}${path}`, { headers: headers() });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return URL.createObjectURL(await res.blob());
+}
+
+/** Tell open pages that documents changed (after an upload), so lists refresh at once. */
+export const DOCS_CHANGED = "docs:changed";
+export const notifyDocsChanged = () => window.dispatchEvent(new Event(DOCS_CHANGED));
+
 export const jsonBody = (body: unknown): RequestInit => ({
   method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" },
 });

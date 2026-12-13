@@ -33,6 +33,39 @@ flowchart LR
     AG --> PG
 ```
 
+## Accuracy design: double extraction, a referee agent, and confidence-based approval
+
+```mermaid
+flowchart LR
+    S[Page segment] --> A[Reading A: Claude Opus 5.5]
+    S --> B[Reading B: Claude Sonnet 5.5]
+    A --> C{Compare field by field}
+    B --> C
+    C -->|agree| V[Verified]
+    C -->|disagree| R[Referee agent<br/>view_page + zoom_page<br/>on the original image]
+    R -->|reads it clearly| V2[Settled by AI, with quoted evidence]
+    R -->|cannot tell| H[Needs review]
+    V --> G{Validation rules pass?}
+    V2 --> G
+    G -->|yes| AUTO[Auto-approved]
+    G -->|no| H
+```
+
+- Every invoice segment is read twice, independently and in parallel, by two different models. Formatting
+  differences (`SDN. BHD.` vs `SDN BHD`, `20` vs `20.00`) count as agreement.
+- Fields the readings disagree on go to a **referee agent** (Claude Agent SDK) whose only tools are
+  `get_document_pages`, `view_page` and `zoom_page`. It looks at the original page image, zooms into the area
+  that holds the value, and returns the printed value with quoted evidence, or "unsure".
+- An invoice is **auto-approved** only if every key field is verified (both readings agree, or the referee
+  read it clearly) and every validation rule passes. Anything else goes to the review queue. This is what
+  the "accuracy on auto-approved invoices" metric measures.
+- Every agent run is recorded in `agent_runs`: the prompt, each tool call with its input and a preview of
+  the result, the decision, turns, duration and cost. The UI shows it on the **AI activity** page and on
+  each invoice ("AI checks").
+- Claude calls are capped per worker process (`LLM_MAX_CONCURRENCY`, default 6): with OAuth every call is a
+  Claude Code subprocess, so unbounded fan-out would exhaust memory and hit rate limits. Each agent run also
+  has a spending cap (`AGENT_MAX_BUDGET_USD`) and a turn limit.
+
 ## Design decisions
 
 **Agent only where it earns its cost.** Every document goes through a deterministic pipeline with a

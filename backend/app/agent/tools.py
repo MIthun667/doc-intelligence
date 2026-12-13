@@ -3,6 +3,7 @@
 The agent gets read-only views of the data plus exactly one write: proposing a correction, which a human
 must approve. No shell, no filesystem, no raw SQL.
 """
+import base64
 import json
 import uuid
 from typing import Any
@@ -13,6 +14,7 @@ from sqlalchemy import select
 from app.db import SessionLocal
 from app.models import Correction, Document, Invoice, Page
 from app.pipeline.compare import compare_records
+from app.pipeline.page_images import NoPageImageError, render_page, render_region
 from app.pipeline.validate import normalize_invoice_number
 from app.search import hybrid_search
 from app.services import EDITABLE_FIELDS, compare_skip, invoice_as_dict
@@ -120,6 +122,53 @@ async def compare_invoices(args: dict[str, Any]) -> dict:
                     "not_compared": sorted(skip)})
 
 
+def _image(jpg: bytes, caption: str) -> dict:
+    return {"content": [{"type": "image", "data": base64.b64encode(jpg).decode(), "mimeType": "image/jpeg"},
+                        {"type": "text", "text": caption}]}
+
+
+def _doc_for(document_id: str):
+    with SessionLocal() as db:
+        doc = db.get(Document, _uuid(document_id)) if _uuid(document_id) else None
+        return (doc.storage_path, doc.file_type) if doc else None
+
+
+@tool("view_page", "See the original page as an image (the real document, not OCR text). Use it to locate where a value is.",
+      {"type": "object",
+       "properties": {"document_id": {"type": "string"}, "page": {"type": "integer", "minimum": 1}},
+       "required": ["document_id", "page"]})
+async def view_page(args: dict[str, Any]) -> dict:
+    found = _doc_for(args["document_id"])
+    if not found:
+        return _err("Unknown document")
+    try:
+        jpg = render_page(*found, int(args["page"]), max_px=1400)
+    except NoPageImageError as e:
+        return _err(str(e))
+    return _image(jpg, f"Page {args['page']}. To read a small area closely, call zoom_page with its position as fractions of the page.")
+
+
+@tool("zoom_page",
+      "Zoom into part of a page at high resolution to read small or blurry text (totals, dates, numbers). "
+      "Give the region as fractions of the page: left, top, right, bottom between 0 and 1 "
+      "(e.g. the bottom-right quarter is 0.5, 0.75, 1, 1).",
+      {"type": "object",
+       "properties": {"document_id": {"type": "string"}, "page": {"type": "integer", "minimum": 1},
+                      "left": {"type": "number", "minimum": 0, "maximum": 1}, "top": {"type": "number", "minimum": 0, "maximum": 1},
+                      "right": {"type": "number", "minimum": 0, "maximum": 1}, "bottom": {"type": "number", "minimum": 0, "maximum": 1}},
+       "required": ["document_id", "page", "left", "top", "right", "bottom"]})
+async def zoom_page(args: dict[str, Any]) -> dict:
+    found = _doc_for(args["document_id"])
+    if not found:
+        return _err("Unknown document")
+    box = (float(args["left"]), float(args["top"]), float(args["right"]), float(args["bottom"]))
+    try:
+        jpg = render_region(*found, int(args["page"]), box)
+    except NoPageImageError as e:
+        return _err(str(e))
+    return _image(jpg, f"Zoomed region {box} of page {args['page']}.")
+
+
 @tool("propose_correction",
       "Suggest a corrected value for one field of an invoice. A human must approve it. "
       "evidence must quote the source text that shows the correct value.",
@@ -142,8 +191,11 @@ async def propose_correction(args: dict[str, Any]) -> dict:
         return _ok({"correction_id": c.id, "status": "pending human approval"})
 
 
-TOOLS = [get_invoice, get_document_pages, find_invoices, search_documents, compare_invoices, propose_correction]
+TOOLS = [get_invoice, get_document_pages, view_page, zoom_page, find_invoices, search_documents, compare_invoices,
+         propose_correction]
 READ_ONLY_TOOLS = [t for t in TOOLS if t is not propose_correction]
+# The referee only needs to look at the document; it returns its decision as structured output.
+REFEREE_TOOLS = [get_document_pages, view_page, zoom_page]
 
 
 def build_server(tools=TOOLS):

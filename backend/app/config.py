@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     extraction_effort: str = "low"
     agent_model: str = "claude-opus-5-5"
     agent_max_turns: int = 20
+    agent_max_budget_usd: float = 1.0      # hard cap per agent run
+
+    # Double extraction: a second, independent pass; fields where the passes disagree go to a referee agent.
+    dual_extraction: bool = True
+    second_pass_model: str = "claude-sonnet-5-5"
+    referee_model: str = "claude-opus-5-5"
+    llm_max_concurrency: int = 6           # Claude calls at once per worker process (each OAuth call is a subprocess)
 
     ocr_min_text_chars: int = 25        # below this a PDF page is treated as scanned
     ocr_low_confidence: float = 60.0    # tesseract mean conf below this -> vision fallback

@@ -8,3 +8,9 @@ node_modules/
 .next/
 *.tsbuildinfo
 next-env.d.ts
+# large or regenerable evaluation inputs (see backend/eval/README.md)
+backend/eval/real/files/receipt_*.jpg
+backend/eval/dataset/files/
+backend/eval/perf/*.pdf
+backend/eval/perf/*.json
+backend/eval/real/upload/

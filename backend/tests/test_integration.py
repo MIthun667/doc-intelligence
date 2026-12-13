@@ -41,11 +41,16 @@ def fakes(monkeypatch):
     from app.pipeline import embed, extract
     from app.schemas import ExtractedInvoice, ExtractedLineItem, ExtractionResult
 
-    def fake_extract(pages, client=None):
+    from app.config import get_settings
+
+    def fake_extract(pages, client=None, images=None, model=None):
+        fake_extract.images_seen.append([n for n, _ in images or []])
         text = " ".join(t for _, t in pages)
         if "INV-1001" not in text:
             return ExtractionResult(invoices=[])
         total = 150.0 if "TAMPERED" in text else 144.0
+        if "DISPUTE" in text and model == get_settings().second_pass_model:
+            total = 141.0  # the second reading disagrees on the total
         return ExtractionResult(invoices=[ExtractedInvoice(
             invoice_number="INV-1001", invoice_date="2025-03-14", supplier_name="ACME Supplies Ltd",
             customer_name="Globex Corp", subtotal=120.0, tax=24.0, total=total, currency="EUR",
@@ -53,7 +58,23 @@ def fakes(monkeypatch):
             line_items=[ExtractedLineItem(description="Widget A", quantity=2, unit_price=50, amount=100),
                         ExtractedLineItem(description="Widget B", quantity=1, unit_price=20, amount=20)])])
 
+    fake_extract.images_seen = []
+    from app.agent import verifier
+    fake_extract.referee_calls = []
+
+    def fake_referee(document_id, invoice_id, pages, disputes, number):
+        fake_extract.referee_calls.append(disputes)
+        sure = "UNSURE" not in str(fake_extract.referee_mode)
+        return {f: {"field": f, "value": "144.00" if sure else None, "sure": sure, "evidence": "TOTAL 144.00 bottom right"}
+                for f in disputes}
+
+    fake_extract.referee_mode = "sure"
+    monkeypatch.setattr(verifier, "referee", fake_referee)
     monkeypatch.setattr(extract, "extract_invoices", fake_extract)
+    monkeypatch.setattr(extract, "transcribe_image", lambda png, client=None: "Receipt No: R-77 Total 9.00")
+    from app.pipeline import ocr
+    monkeypatch.setattr(ocr, "tesseract_available", lambda: False)  # force the scanned-page path
+    return fake_extract
     monkeypatch.setattr(embed, "embed", lambda texts: [[0.01] * 384 for _ in texts])
 
 
@@ -100,6 +121,10 @@ def test_upload_process_and_results(client, pdf_factory):
     inv = client.get(f"/api/documents/{doc_id}/results").json()["invoices"][0]
     assert inv["invoice_number"] == "INV-1001" and inv["issues"] == [] and len(inv["line_items"]) == 2
 
+    img = client.get(f"/api/documents/{doc_id}/pages/1/image")
+    assert img.status_code == 200 and img.headers["content-type"] == "image/jpeg"
+    assert client.get(f"/api/documents/{doc_id}/pages/9/image").status_code == 404
+
     # duplicate upload is detected by content hash
     assert _upload(client, "same.pdf", data)["duplicate"] is True
 
@@ -118,6 +143,11 @@ def test_validation_flags_and_manual_correction(client, pdf_factory):
     fixed = client.patch(f"/api/invoices/{inv['id']}", json={"changes": {"total": "144.00"}, "note": "checked"}).json()
     assert "total_mismatch" not in {i["rule"] for i in fixed["issues"]}
     assert fixed["corrections"][0]["source"] == "user"
+
+    reviewed = client.post(f"/api/invoices/{inv['id']}/mark-reviewed").json()
+    assert reviewed["needs_review"] is False and all(i["resolved"] for i in reviewed["issues"])
+    queue = client.get("/api/invoices", params={"needs_review": "true"}).json()
+    assert inv["id"] not in {q["id"] for q in queue}
 
 
 def test_spreadsheet_creates_cross_check(client, tmp_path):
@@ -150,6 +180,58 @@ def test_corrupted_file_marks_document_failed(client):
 
     r = client.post("/api/documents/reprocess-failed").json()
     assert any(d["id"] == doc_id for d in r)
+
+
+def test_scanned_image_is_sent_to_extraction_with_its_page_image(client, fakes):
+    import io
+
+    from PIL import Image
+
+    from app.pipeline.runner import process_document
+
+    buf = io.BytesIO()
+    Image.new("RGB", (600, 900), "white").save(buf, format="PNG")
+    doc_id = _upload(client, "receipt.png", buf.getvalue())["document"]["id"]
+    process_document(uuid.UUID(doc_id))
+    assert fakes.images_seen[-1] == [1], "the scanned page image must reach the extractor"
+
+
+def test_double_extraction_dispute_settled_by_referee(client, pdf_factory, fakes):
+    from app.pipeline.runner import process_document
+
+    data = open(pdf_factory([INVOICE_TEXT.replace("INV-1001", "INV-1001") + "\nDISPUTE"], name="d.pdf"), "rb").read()
+    doc_id = _upload(client, "dispute.pdf", data)["document"]["id"]
+    process_document(uuid.UUID(doc_id))
+    assert fakes.referee_calls[-1] == {"total": [144.0, 141.0]}
+    inv = client.get(f"/api/documents/{doc_id}/results").json()["invoices"][0]
+    assert inv["field_confidence"]["total"] == "referee" and inv["field_confidence"]["supplier_name"] == "agreed"
+    assert "verify" in {j["stage"] for j in client.get(f"/api/documents/{doc_id}").json()["jobs"]}
+    assert not any(i["rule"] == "unverified" for i in inv["issues"])
+
+
+def test_unsettled_dispute_goes_to_review(client, pdf_factory, fakes):
+    from app.pipeline.runner import process_document
+
+    fakes.referee_mode = "UNSURE"
+    data = open(pdf_factory([INVOICE_TEXT + "\nDISPUTE unsure"], name="u.pdf"), "rb").read()
+    doc_id = _upload(client, "unsure.pdf", data)["document"]["id"]
+    process_document(uuid.UUID(doc_id))
+    inv = client.get(f"/api/documents/{doc_id}/results").json()["invoices"][0]
+    assert inv["field_confidence"]["total"] == "disputed" and inv["needs_review"] is True
+    assert any(i["rule"] == "unverified" and i["field"] == "total" for i in inv["issues"])
+
+
+def test_agent_runs_are_recorded_and_listed(client):
+    from app.llm import RunResult, record_run
+
+    record_run("referee", "Two readings disagree on total", "claude-opus-5-5",
+               RunResult(output={"decisions": []}, cost_usd=0.02, num_turns=3, duration_ms=4200,
+                         tool_calls=[{"tool": "view_page", "input": {"page": 1}, "result": "[page image]"}]))
+    record_run("cross_check", "x", "claude-opus-5-5", None, error="AgentRunError: error_max_turns")
+    runs = client.get("/api/agent-runs").json()
+    assert {r["kind"] for r in runs} >= {"referee", "cross_check"}
+    stats = client.get("/api/agent-runs/stats").json()
+    assert stats["failed"] >= 1 and stats["tool_calls"] >= 1 and stats["by_kind"]["referee"] >= 1
 
 
 def test_rejects_unsupported_upload(client):

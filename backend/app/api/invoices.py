@@ -105,6 +105,19 @@ def decide_correction(correction_id: int, action: str, db: Session = Depends(get
     return c
 
 
+@router.post("/invoices/{invoice_id}/mark-reviewed", response_model=InvoiceDetail)
+def mark_reviewed(invoice_id: uuid.UUID, db: Session = Depends(get_db)):
+    """A person checked the invoice against the original and accepts it as it is."""
+    inv = _load(db, invoice_id)
+    for issue in inv.issues:
+        issue.resolved = True
+    inv.needs_review = False
+    inv.corrections.append(Correction(field="review", old_value="needs review", new_value="reviewed",
+                                      source="user", evidence="Marked as reviewed", status="applied"))
+    db.commit()
+    return _load(db, invoice_id)
+
+
 @router.post("/invoices/{invoice_id}/resolve", status_code=202)
 async def resolve_with_agent(invoice_id: uuid.UUID, db: Session = Depends(get_db),
                              queue: ArqRedis = Depends(get_queue)):

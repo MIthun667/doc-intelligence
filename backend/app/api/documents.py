@@ -2,7 +2,7 @@ import asyncio
 import uuid
 
 from arq import ArqRedis
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.db import get_db
 from app.models import DocStatus, Document, Invoice
 from app.pipeline.ingest import CorruptFileError, UnsupportedFileError, inspect_bytes, store_bytes
+from app.pipeline.page_images import NoPageImageError, render_page
 from app.schemas import DocumentDetail, DocumentOut, DocumentResults, UploadResult
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
@@ -78,6 +79,20 @@ def get_results(document_id: uuid.UUID, db: Session = Depends(get_db)):
                                    selectinload(Invoice.corrections))
                           .order_by(Invoice.page_start, Invoice.row_index)).all()
     return {"document": doc, "invoices": invoices}
+
+
+@router.get("/{document_id}/pages/{page_no}/image", responses={200: {"content": {"image/jpeg": {}}}})
+async def page_image(document_id: uuid.UUID, page_no: int, width: int = Query(1400, ge=200, le=2400),
+                     db: Session = Depends(get_db)):
+    """A page of the original document as JPEG, for the side-by-side preview."""
+    doc = _get_doc(db, document_id)
+    try:
+        jpg = await asyncio.to_thread(render_page, doc.storage_path, doc.file_type, page_no, width, 82)
+    except NoPageImageError as e:
+        raise HTTPException(404, str(e)) from e
+    except Exception as e:  # damaged file
+        raise HTTPException(422, "This page can't be shown") from e
+    return Response(jpg, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @router.post("/{document_id}/reprocess", response_model=DocumentOut)

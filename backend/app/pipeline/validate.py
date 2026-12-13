@@ -7,8 +7,10 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
+ROUNDING_TOLERANCE = Decimal("0.05")  # largest cash-rounding adjustment treated as normal
 REQUIRED_FIELDS = ("invoice_number", "invoice_date", "supplier_name", "total")
-RECOMMENDED_FIELDS = ("customer_name", "subtotal", "tax", "currency")
+# No customer check: receipts never name one, so it would flag almost every receipt.
+RECOMMENDED_FIELDS = ("subtotal", "tax", "currency")
 ISO_CURRENCIES = {
     "USD", "EUR", "GBP", "BDT", "INR", "JPY", "CNY", "AUD", "CAD", "CHF", "SEK", "NOK", "DKK", "SGD",
     "HKD", "AED", "SAR", "PKR", "MYR", "THB", "IDR", "PHP", "NZD", "ZAR", "BRL", "MXN", "KRW", "TRY", "PLN",
@@ -49,7 +51,8 @@ def _d(v) -> Decimal | None:
 
 def validate_invoice(inv: dict, line_items: list[dict], tolerance: Decimal = Decimal("0.02"),
                      uncertain_fields: list[str] | None = None,
-                     not_recorded: set[str] | frozenset = frozenset()) -> list[Issue]:
+                     not_recorded: set[str] | frozenset = frozenset(),
+                     confidence: dict[str, str] | None = None) -> list[Issue]:
     """not_recorded: fields the source has no place for (a spreadsheet without that column)."""
     issues: list[Issue] = []
 
@@ -70,12 +73,22 @@ def validate_invoice(inv: dict, line_items: list[dict], tolerance: Decimal = Dec
         if rate > Decimal("0.5"):
             issues.append(Issue("implausible_tax_rate", "warning", f"Tax is {rate:.0%} of the subtotal, which is unusually high", "tax"))
 
+    # Cash rounding (e.g. Malaysia rounds totals to 0.05, printed as "Rounding Adj -0.01") moves the total
+    # by a few cents. Up to ROUNDING_TOLERANCE that is a note, not an error.
+    header_consistent = True
     if subtotal is not None and tax is not None and total is not None:
-        if abs(subtotal + tax - total) > tolerance:
+        gap = abs(subtotal + tax - total)
+        if gap > ROUNDING_TOLERANCE:
+            header_consistent = False
             issues.append(Issue("total_mismatch", "error",
                                 f"Total doesn't add up: {money(subtotal)} + {money(tax)} tax = {money(subtotal + tax)}, "
                                 f"but the total shows {money(total)}", "total"))
+        elif gap > tolerance:
+            issues.append(Issue("rounding_adjustment", "warning",
+                                f"Total is {money(total)}, {money(gap)} away from {money(subtotal)} + {money(tax)} tax; "
+                                f"likely cash rounding", "total"))
     elif subtotal is not None and tax is None and total is not None and abs(subtotal - total) > tolerance:
+        header_consistent = abs(subtotal - total) <= ROUNDING_TOLERANCE
         issues.append(Issue("total_mismatch", "warning",
                             f"No tax shown, but the subtotal ({money(subtotal)}) differs from the total ({money(total)})", "total"))
 
@@ -85,7 +98,10 @@ def validate_invoice(inv: dict, line_items: list[dict], tolerance: Decimal = Dec
         target = subtotal if subtotal is not None else total
         if target is not None and abs(line_sum - target) > tolerance * max(1, len(amounts)):
             which = "subtotal" if subtotal is not None else "total"
-            issues.append(Issue("line_items_mismatch", "error",
+            # Receipts often carry discount, service-charge or rounding lines that are not separate items, so line
+            # items alone don't sum. When the header amounts are consistent, keep it visible as a warning; when the
+            # header is inconsistent too, it is an error.
+            issues.append(Issue("line_items_mismatch", "warning" if header_consistent else "error",
                                 f"Line items add up to {money(line_sum)}, but the {which} shows {money(target)}", which))
     for i, li in enumerate(line_items, 1):
         q, p, a = _d(li.get("quantity")), _d(li.get("unit_price")), _d(li.get("amount"))
@@ -110,6 +126,16 @@ def validate_invoice(inv: dict, line_items: list[dict], tolerance: Decimal = Dec
     for f in uncertain_fields or []:
         issues.append(Issue("low_confidence", "warning", f"{label(f)} was hard to read. Please check it", f))
 
+    # Double extraction: only values both readings (or the referee) agree on are trusted without a person.
+    conf = confidence or {}
+    if any(c == "single" for c in conf.values()):
+        issues.append(Issue("unverified", "warning", "Only one of the two readings found this invoice. Please check it"))
+    for f, c in conf.items():
+        if c == "disputed":
+            issues.append(Issue("unverified", "warning",
+                                f"The two readings disagreed on {label(f).lower()} and the AI couldn't confirm it "
+                                f"from the page. Please check it", f))
+
     return issues
 
 
@@ -119,5 +145,16 @@ def normalize_invoice_number(n: str | None) -> str | None:
     return re.sub(r"[\s\-_/.#]", "", n).upper().lstrip("0") or "0"
 
 
+# An unsure reading of these fields could put wrong data in the books, so it always goes to a person.
+# Unsure line items or customer names are shown as warnings but don't block the invoice.
+KEY_FIELDS = {"invoice_number", "invoice_date", "supplier_name", "subtotal", "tax", "total", "currency"}
+
+
 def needs_review(issues: list[Issue]) -> bool:
-    return any(i.severity == "error" or i.rule == "low_confidence" for i in issues)
+    """Auto-approve only when nothing is wrong and every key field is verified."""
+    return any(
+        i.severity == "error"
+        or (i.rule == "low_confidence" and i.field in KEY_FIELDS)
+        or (i.rule == "unverified" and (i.field is None or i.field in KEY_FIELDS))
+        for i in issues
+    )

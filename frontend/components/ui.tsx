@@ -6,7 +6,7 @@ export function Pill({ tone, children }: { tone: string; children: ReactNode }) 
 }
 
 export function PageHeader({ title, description, actions }:
-  { title: string; description?: string; actions?: ReactNode }) {
+  { title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="page-header">
       <div>
@@ -18,12 +18,14 @@ export function PageHeader({ title, description, actions }:
   );
 }
 
-export function Empty({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
+export function Empty({ icon, title, children, action }:
+  { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="empty">
       <div className="empty-icon">{icon}</div>
       <p className="empty-title">{title}</p>
       {children && <div className="empty-body">{children}</div>}
+      {action}
     </div>
   );
 }
@@ -45,4 +47,8 @@ export function Progress({ value }: { value: number }) {
       <div style={{ width: `${Math.max(4, Math.round(value * 100))}%` }} />
     </div>
   );
+}
+
+export function Skeletons({ rows = 3 }: { rows?: number }) {
+  return <div className="panel-body stack">{Array.from({ length: rows }, (_, i) => <div key={i} className="skeleton" />)}</div>;
 }

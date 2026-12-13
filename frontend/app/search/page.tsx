@@ -1,7 +1,8 @@
 "use client";
 import { FileSearch, Search as SearchIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { Empty, Notice, PageHeader, Pill } from "@/components/ui";
 import { Invoice, api } from "@/lib/api";
 import { date, location, money } from "@/lib/format";
@@ -15,27 +16,39 @@ const MODES = [
 ];
 
 export default function SearchPage() {
-  const [q, setQ] = useState("");
+  return <Suspense><SearchView /></Suspense>;
+}
+
+function SearchView() {
+  const params = useSearchParams();
+  const [q, setQ] = useState(params.get("q") ?? "");
   const [mode, setMode] = useState("hybrid");
   const [hits, setHits] = useState<Hit[] | null>(null);
-  const [filters, setFilters] = useState({ supplier: "", invoice_number: "", min_total: "", max_total: "", needs_review: "" });
+  const [filters, setFilters] = useState({ supplier: params.get("supplier") ?? "", invoice_number: "", min_total: "", max_total: "", needs_review: "" });
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function search(e: React.FormEvent) {
-    e.preventDefault();
-    if (q.trim().length < 2) return;
+  const runSearch = useCallback(async (text: string, m: string) => {
+    if (text.trim().length < 2) return;
     setError(null);
-    try { setHits(await api<Hit[]>(`/api/search?${new URLSearchParams({ q: q.trim(), mode })}`)); }
+    try { setHits(await api<Hit[]>(`/api/search?${new URLSearchParams({ q: text.trim(), mode: m })}`)); }
     catch { setError("Search isn't available right now. Try again in a moment."); }
-  }
-  async function find(e: React.FormEvent) {
-    e.preventDefault();
+  }, []);
+  const runFind = useCallback(async (f: typeof filters) => {
     setError(null);
-    const params = new URLSearchParams(Object.entries(filters).filter(([, v]) => v !== ""));
-    try { setRows(await api<Row[]>(`/api/invoices?${params}`)); }
+    const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v !== ""));
+    try { setRows(await api<Row[]>(`/api/invoices?${qs}`)); }
     catch { setError("Couldn't load invoices. Check the amounts are numbers and try again."); }
-  }
+  }, []);
+  // Arriving from the top bar (?q=) or a supplier link (?supplier=): run it straight away.
+  useEffect(() => {
+    const incoming = params.get("q");
+    if (incoming) { setQ(incoming); runSearch(incoming, "hybrid"); }
+    const sup = params.get("supplier");
+    if (sup) { const f = { supplier: sup, invoice_number: "", min_total: "", max_total: "", needs_review: "" }; setFilters(f); runFind(f); }
+  }, [params, runSearch, runFind]);
+  const search = (e: React.FormEvent) => { e.preventDefault(); runSearch(q, mode); };
+  const find = (e: React.FormEvent) => { e.preventDefault(); runFind(filters); };
   const set = (k: keyof typeof filters) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setFilters({ ...filters, [k]: e.target.value });
 
@@ -61,13 +74,13 @@ export default function SearchPage() {
         {hits && (hits.length === 0 ? (
           <Empty icon={<FileSearch size={22} />} title="No matches">Try other words, or switch to “Similar meaning”.</Empty>
         ) : (
-          <div style={{ borderTop: "1px solid var(--line)" }}>
+          <div>
             {hits.map((h, i) => (
-              <div key={i} className="hit">
-                <Link href={`/documents/${h.document_id}`} className="cell-title">{h.filename}</Link>
+              <Link key={i} href={`/documents/${h.document_id}`} className="hit">
+                <span className="cell-title">{h.filename}</span>
                 <span className="cell-sub"> page {h.page_no}</span>
                 <p>{h.snippet}</p>
-              </div>
+              </Link>
             ))}
           </div>
         ))}
@@ -92,8 +105,8 @@ export default function SearchPage() {
             <thead><tr><th>Invoice</th><th className="hide-sm">Date</th><th className="hide-sm">File</th><th className="num">Total</th><th>Status</th></tr></thead>
             <tbody>{rows.map((r) => (
               <tr key={r.id}>
-                <td><Link href={`/documents/${r.document_id}?invoice=${r.id}`} className="cell-title">{r.invoice_number ?? "No number"}</Link>
-                  <div className="cell-sub">{r.supplier_name ?? "Unknown supplier"}</div></td>
+                <td><Link href={`/documents/${r.document_id}?invoice=${r.id}`} className="cell-title link">{r.invoice_number ?? "No number"}</Link>
+                  <div className="cell-sub">{r.supplier_name ?? "No supplier on the document"}</div></td>
                 <td className="hide-sm">{date(r.invoice_date)}</td>
                 <td className="hide-sm"><div>{r.filename}</div><div className="cell-sub">{location(r)}</div></td>
                 <td className="num">{money(r.total, r.currency)}</td>

@@ -41,24 +41,40 @@ def build_segment_text(pages: list[tuple[int, str]]) -> str:
     return "\n\n".join(f"[PAGE {n}]\n{t}" for n, t in pages)
 
 
-def _extract_via_agent_sdk(text: str) -> ExtractionResult:
+Images = list[tuple[int, bytes]]  # (page_no, jpeg) for scanned pages
+
+
+def _user_text(text: str, images: Images | None) -> str:
+    body = f"<document>\n{text}\n</document>"
+    if images:
+        pages = ", ".join(str(n) for n, _ in images)
+        body = (f"The images are scans of page(s) {pages}. The text below was read from them by OCR and may "
+                f"contain mistakes: when the image and the OCR text disagree, trust the image.\n\n{body}")
+    return body
+
+
+def _extract_via_agent_sdk(text: str, images: Images | None, model: str) -> ExtractionResult:
     s = get_settings()
     schema = llm.inline_refs(ExtractionResult.model_json_schema())
-    output = llm.structured_call(_prompt("extraction.md"), f"<document>\n{text}\n</document>", schema,
-                                 s.extraction_effort)
+    output = llm.structured_call(_prompt("extraction.md"), _user_text(text, images), schema,
+                                 s.extraction_effort, images=[img for _, img in images or []], model=model)
     return ExtractionResult.model_validate(output)
 
 
-def extract_invoices(pages: list[tuple[int, str]], client: anthropic.Anthropic | None = None) -> ExtractionResult:
-    """pages: (page_no, text) for one segment. Passing `client` forces the Messages API path (tests)."""
+def extract_invoices(pages: list[tuple[int, str]], client: anthropic.Anthropic | None = None,
+                     images: Images | None = None, model: str | None = None) -> ExtractionResult:
+    """pages: (page_no, text) for one segment; images: page scans to send alongside OCR text.
+    Passing `client` forces the Messages API path (tests)."""
     s = get_settings()
-    if not any(t.strip() for _, t in pages):
+    if not any(t.strip() for _, t in pages) and not images:
         return ExtractionResult(invoices=[])
     text = build_segment_text(pages)
+    model = model or s.extraction_model
     if client is None and llm.resolve_auth() == "oauth":
-        result = _extract_via_agent_sdk(text)
+        result = _extract_via_agent_sdk(text, images, model)
     else:
-        result = _extract_via_messages_api(text, client or get_client())
+        with llm.llm_slot():
+            result = _extract_via_messages_api(text, client or get_client(), images, model)
     # Default page range to the segment when the model did not say.
     for inv in result.invoices:
         inv.page_start = inv.page_start or pages[0][0]
@@ -66,13 +82,19 @@ def extract_invoices(pages: list[tuple[int, str]], client: anthropic.Anthropic |
     return result
 
 
-def _extract_via_messages_api(text: str, client: anthropic.Anthropic) -> ExtractionResult:
+def _extract_via_messages_api(text: str, client: anthropic.Anthropic, images: Images | None = None,
+                              model: str | None = None) -> ExtractionResult:
     s = get_settings()
+    content: str | list = _user_text(text, images)
+    if images:
+        content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                "data": base64.b64encode(img).decode()}} for _, img in images]
+        content.append({"type": "text", "text": _user_text(text, images)})
     response = client.messages.parse(
-        model=s.extraction_model,
+        model=model or s.extraction_model,
         max_tokens=16000,
         system=[{"type": "text", "text": _prompt("extraction.md"), "cache_control": {"type": "ephemeral"}}],
-        messages=[{"role": "user", "content": f"<document>\n{text}\n</document>"}],
+        messages=[{"role": "user", "content": content}],
         output_format=ExtractionResult,
         output_config={"effort": s.extraction_effort},
     )
@@ -89,8 +111,16 @@ def transcribe_image(png: bytes, client: anthropic.Anthropic | None = None) -> s
         return llm.transcribe_call(png, _prompt("vision_transcribe.md"))
     s = get_settings()
     client = client or get_client()
-    response = client.messages.create(
-        model=s.extraction_model,
+    with llm.llm_slot():
+        response = _transcribe_messages(client, s.extraction_model, png)
+    if response.stop_reason == "refusal":
+        raise ExtractionRefusedError("Model declined to transcribe this page")
+    return "".join(b.text for b in response.content if b.type == "text").strip()
+
+
+def _transcribe_messages(client: anthropic.Anthropic, model: str, png: bytes):
+    return client.messages.create(
+        model=model,
         max_tokens=16000,
         output_config={"effort": "low"},
         messages=[{
@@ -102,6 +132,3 @@ def transcribe_image(png: bytes, client: anthropic.Anthropic | None = None) -> s
             ],
         }],
     )
-    if response.stop_reason == "refusal":
-        raise ExtractionRefusedError("Model declined to transcribe this page")
-    return "".join(b.text for b in response.content if b.type == "text").strip()

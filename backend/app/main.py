@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import crosscheck, documents, invoices, search
+from app.api import agent_runs, crosscheck, documents, invoices, search
 from app.api.deps import require_api_key
 from app.db import init_db
 
@@ -30,7 +30,7 @@ app.add_middleware(
 )
 
 secured = [Depends(require_api_key)]
-for r in (documents.router, invoices.router, search.router, crosscheck.router):
+for r in (documents.router, invoices.router, search.router, crosscheck.router, agent_runs.router):
     app.include_router(r, dependencies=secured)
 
 

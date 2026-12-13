@@ -27,12 +27,30 @@ def test_total_mismatch():
 
 
 def test_rounding_within_tolerance_is_ok():
-    assert "total_mismatch" not in rules(validate_invoice({**GOOD, "total": Decimal("144.01")}, LINES))
+    issues = validate_invoice({**GOOD, "total": Decimal("144.01")}, LINES)
+    assert "total_mismatch" not in rules(issues) and "rounding_adjustment" not in rules(issues)
 
 
-def test_line_items_do_not_sum_to_subtotal():
+def test_line_items_mismatch_is_warning_when_header_adds_up():
     bad = [*LINES, {"quantity": 1, "unit_price": 5, "amount": 5}]
-    assert "line_items_mismatch" in rules(validate_invoice(GOOD, bad))
+    issues = validate_invoice(GOOD, bad)
+    assert "line_items_mismatch" in rules(issues) and not needs_review(issues)
+
+
+def test_line_items_mismatch_is_error_when_header_is_inconsistent_too():
+    bad = [*LINES, {"quantity": 1, "unit_price": 5, "amount": 5}]
+    issues = validate_invoice({**GOOD, "total": Decimal("150")}, bad)
+    li = [i for i in issues if i.rule == "line_items_mismatch"][0]
+    assert li.severity == "error" and needs_review(issues)
+
+
+def test_cash_rounding_is_a_note_not_an_error():
+    issues = validate_invoice({**GOOD, "total": Decimal("143.96")}, LINES)  # 4 cents of rounding
+    assert "rounding_adjustment" in rules(issues) and "total_mismatch" not in rules(issues) and not needs_review(issues)
+
+
+def test_more_than_rounding_is_still_an_error():
+    assert "total_mismatch" in rules(validate_invoice({**GOOD, "total": Decimal("144.10")}, LINES))
 
 
 def test_line_item_math():
@@ -63,6 +81,15 @@ def test_normalize_invoice_number():
 
 
 def test_fields_not_recorded_by_the_source_are_not_reported_missing():
-    ledger_row = {**GOOD, "customer_name": None}
+    ledger_row = {**GOOD, "currency": None}
     assert "missing_field" in rules(validate_invoice(ledger_row, []))
-    assert "missing_field" not in rules(validate_invoice(ledger_row, [], not_recorded={"customer_name"}))
+    assert "missing_field" not in rules(validate_invoice(ledger_row, [], not_recorded={"currency"}))
+
+
+def test_receipt_without_customer_is_not_flagged():
+    assert validate_invoice({**GOOD, "customer_name": None}, LINES) == []
+
+
+def test_unsure_line_items_do_not_force_review():
+    assert not needs_review(validate_invoice(GOOD, LINES, uncertain_fields=["line_items", "customer_name"]))
+    assert needs_review(validate_invoice(GOOD, LINES, uncertain_fields=["invoice_date"]))

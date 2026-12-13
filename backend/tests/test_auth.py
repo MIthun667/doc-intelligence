@@ -74,8 +74,8 @@ def test_extraction_uses_agent_sdk_under_oauth(settings, monkeypatch):
     settings.claude_code_oauth_token = "oat-test"
     seen = {}
 
-    def fake_structured_call(system, user, schema, effort):
-        seen.update(system=system, user=user, schema=schema, effort=effort)
+    def fake_structured_call(system, user, schema, effort, images=None, model=None):
+        seen.update(system=system, user=user, schema=schema, effort=effort, images=images)
         return {"invoices": [{"invoice_number": "INV-9", "total": 12.5}]}
 
     monkeypatch.setattr(llm, "structured_call", fake_structured_call)

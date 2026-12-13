@@ -3,9 +3,9 @@ import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Empty, PageHeader } from "@/components/ui";
+import { Empty, PageHeader, Skeletons } from "@/components/ui";
 import { Invoice, Issue, api } from "@/lib/api";
-import { location, money } from "@/lib/format";
+import { invoiceTitle, location, money } from "@/lib/format";
 
 type Item = Invoice & { filename: string | null; issues: Issue[] };
 
@@ -28,7 +28,7 @@ export default function ReviewPage() {
         {error ? (
           <Empty icon={<CheckCircle2 size={22} />} title="Couldn't load the review list">Check that the backend is running, then refresh.</Empty>
         ) : items === null ? (
-          <div className="panel-body stack">{[0, 1, 2].map((i) => <div key={i} className="skeleton" />)}</div>
+          <Skeletons />
         ) : sorted.length === 0 ? (
           <Empty icon={<CheckCircle2 size={22} />} title="All caught up">No invoices need checking right now.</Empty>
         ) : (
@@ -44,7 +44,7 @@ export default function ReviewPage() {
                       <Link href={href} className="cell-title" onClick={(e) => e.stopPropagation()}>
                         {inv.invoice_number ?? "No invoice number"}
                       </Link>
-                      <div className="cell-sub">{inv.supplier_name ?? "Unknown supplier"}</div>
+                      <div className="cell-sub">{inv.supplier_name ?? "No supplier on the document"}</div>
                     </td>
                     <td className="hide-sm">
                       <div>{inv.filename}</div>

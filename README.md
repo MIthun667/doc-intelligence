@@ -59,6 +59,17 @@ sudo apt install tesseract-ocr          # for OCR on scanned pages
 cd ../frontend && npm install && npm run dev
 ```
 
+## How accuracy is controlled
+
+Each invoice is read twice by two different Claude models. Fields where the readings agree are verified;
+fields where they disagree go to a referee agent that looks at the original page (it can zoom in) and
+decides, quoting what it saw. An invoice is approved automatically only when every key field is verified
+and all validation rules pass; everything else goes to **Needs review**. Every agent run, with each tool
+call it made, is visible on the **AI activity** page. Details: [docs/architecture.md](docs/architecture.md).
+
+Settings (`.env`): `DUAL_EXTRACTION=true`, `SECOND_PASS_MODEL=claude-sonnet-5-5`, `REFEREE_MODEL=claude-opus-5-5`,
+`LLM_MAX_CONCURRENCY=6`, `AGENT_MAX_BUDGET_USD=1.0`.
+
 ## API
 
 | Method | Path | Purpose |
@@ -75,6 +86,9 @@ cd ../frontend && npm install && npm run dev
 | POST | `/api/corrections/{id}/approve` or `/reject` | Decide on an agent-proposed correction |
 | GET | `/api/search?q=&mode=keyword\|semantic\|hybrid` | Full-text and semantic search over document text |
 | GET / POST | `/api/cross-checks` | List cross-verifications / pair two records manually |
+| GET | `/api/agent-runs`, `/api/agent-runs/stats`, `/api/agent-runs/{id}` | AI activity log: every agent run with its tool calls, decision, time and cost |
+| POST | `/api/invoices/{id}/mark-reviewed` | Accept an invoice as checked |
+| GET | `/api/documents/{id}/pages/{n}/image` | A page of the original document as an image (preview) |
 
 ## Tests
 
@@ -91,9 +105,20 @@ multi-page TIFFs, spreadsheet parsing (multi-sheet, offset headers, number forma
 1000-page PDFs, every validation rule, record comparison and extraction (Claude mocked). Integration
 tests run uploads through the real pipeline and API with Postgres.
 
-## Evaluation
+## Evaluation and load tests
 
-See [backend/eval/README.md](backend/eval/README.md). `python -m eval.run_eval` reports field-level
+```bash
+cd backend
+python -m eval.make_dataset --out eval/dataset        # ~90 synthetic invoices with exact answers
+bash eval/real/download_sroie.sh 0 107                # 108 real receipt photos with answer files
+python -m eval.run_api_eval --reprocess               # upload everything at once, score, write eval/results_full/report.md
+python -m eval.perf.big_pdf build --pages 1000 --out eval/perf/big_1000.pdf
+python -m eval.perf.big_pdf stages eval/perf/big_1000.pdf     # text + segmentation timing, no Claude calls
+python -m eval.perf.big_pdf api eval/perf/big_100.pdf         # full run through the system
+```
+
+The headline metric is accuracy on **auto-approved** invoices, with a 95% lower confidence bound, next to
+the straight-through rate (share approved without a person). See [backend/eval/README.md](backend/eval/README.md). `python -m eval.run_eval` reports field-level
 accuracy, whole-invoice exact match, the rate of invented values on absent fields, seconds per
 document, and document success and failure rates.
 

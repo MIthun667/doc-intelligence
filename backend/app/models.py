@@ -193,3 +193,25 @@ class Chunk(Base):
         Index("ix_chunks_embedding", "embedding", postgresql_using="hnsw",
               postgresql_ops={"embedding": "vector_cosine_ops"}),
     )
+
+
+class AgentRun(Base):
+    """Every Claude Agent SDK run: what it was asked, which tools it called, what it decided, cost and time."""
+
+    __tablename__ = "agent_runs"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    kind: Mapped[str] = mapped_column(String(32), index=True)  # referee | cross_check | resolve
+    document_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    invoice_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), index=True)
+    cross_check_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), index=True)
+    model: Mapped[str | None] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(16), default="running")  # running | succeeded | failed
+    prompt: Mapped[str] = mapped_column(Text, default="")
+    output: Mapped[dict | None] = mapped_column(JSONType)
+    tool_calls: Mapped[list] = mapped_column(JSONType, default=list)
+    num_turns: Mapped[int | None] = mapped_column(Integer)
+    cost_usd: Mapped[float | None] = mapped_column(Float)
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+    error: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)

@@ -89,3 +89,8 @@ export function friendlyError(err: string): string {
   if (/Partial extraction/i.test(err)) return "Some pages couldn't be read. Check the invoices below.";
   return "Something went wrong while reading this file. Try again.";
 }
+
+/** What to call an invoice in a list: its supplier, or the file it came from when no supplier is printed. */
+export function invoiceTitle(inv: { supplier_name: string | null; filename?: string | null }): string {
+  return inv.supplier_name ?? inv.filename ?? "Invoice without a supplier";
+}

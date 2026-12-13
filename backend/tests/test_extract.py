@@ -55,3 +55,17 @@ def test_empty_text_skips_the_api():
 def test_prompt_forbids_invention():
     prompt = extract._prompt("extraction.md").lower()
     assert "never invent" in prompt and "return null" in prompt
+
+
+def test_scanned_pages_are_sent_as_images_before_the_text():
+    parsed = ExtractionResult(invoices=[ExtractedInvoice(invoice_number="R-1")])
+    client = client_returning(parsed)
+    extract.extract_invoices([(1, "R-1 tota1 9.0O")], client=client, images=[(1, b"\xff\xd8jpeg")])
+    content = client.messages.calls[0]["messages"][0]["content"]
+    assert content[0]["type"] == "image" and content[0]["source"]["media_type"] == "image/jpeg"
+    assert content[-1]["type"] == "text" and "trust the image" in content[-1]["text"]
+
+
+def test_prompt_resolves_dates_from_locale_and_limits_uncertainty():
+    prompt = extract._prompt("extraction.md")
+    assert "locale" in prompt and "simply absent" in prompt

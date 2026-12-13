@@ -1,0 +1,8862 @@
+{
+ "summary": {
+  "run_at": "2026-12-13T15:52:30",
+  "documents": 178,
+  "invoices": 198,
+  "labelled_fields": 1043,
+  "document_success_rate": 1.0,
+  "document_failure_rate": 0.0,
+  "invoices_found": 1.0,
+  "straight_through_rate": 0.6919191919191919,
+  "auto_approved_field_accuracy": 0.9988385598141696,
+  "auto_approved_fields": 861,
+  "auto_approved_accuracy_95pct_lower_bound": 0.9934505151693758,
+  "auto_approved_invoice_exact": 0.9927007299270073,
+  "overall_field_accuracy": 0.9932885906040269,
+  "review_queue_field_accuracy": 0.967032967032967,
+  "invented_values_on_absent_fields": "0 of 28",
+  "per_field_accuracy": {
+   "invoice_number": 1.0,
+   "invoice_date": 1.0,
+   "supplier_name": 0.9646464646464646,
+   "customer_name": 1.0,
+   "subtotal": 1.0,
+   "tax": 1.0,
+   "total": 1.0,
+   "currency": 1.0
+  },
+  "per_source_accuracy": {
+   "synthetic": 1.0,
+   "synthetic-scan": 1.0,
+   "sroie-receipt": 0.978328173374613
+  },
+  "wall_clock_seconds": 221.0,
+  "throughput_docs_per_minute": 48.3,
+  "seconds_per_document": {
+   "mean": 18.2,
+   "median": 14.6,
+   "p95": 32.7,
+   "max": 41.5
+  },
+  "agent_runs": 49,
+  "agent_cost_usd": 1.77,
+  "rescored_at": "2026-12-13T16:00:25"
+ },
+ "errors": [],
+ "auto_approved_mistakes": [
+  {
+   "file": "receipt_039.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "BREWERY TAP",
+     "gold": "OWNER BY CASTLE BLUE S/B",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-30",
+     "gold": "2018-03-30",
+     "ok": true
+    },
+    "total": {
+     "pred": "189.7500",
+     "gold": "189.75",
+     "ok": true
+    }
+   }
+  }
+ ],
+ "rows": [
+  {
+   "file": "synthetic_000.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10013",
+     "gold": "INV-10013",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-02-16",
+     "gold": "2025-02-16",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Summit Hardware Depot",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "3301.1900",
+     "gold": "3301.19",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "3301.1900",
+     "gold": "3301.19",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_001.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10018",
+     "gold": "SI/10018",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-10",
+     "gold": "2025-06-10",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Delta Facilities Services",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2569.2700",
+     "gold": "2569.27",
+     "ok": true
+    },
+    "tax": {
+     "pred": "462.4700",
+     "gold": "462.47",
+     "ok": true
+    },
+    "total": {
+     "pred": "3031.7400",
+     "gold": "3031.74",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_002.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10026",
+     "gold": "BL-2025-10026",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-17",
+     "gold": "2025-08-17",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1085.3500",
+     "gold": "1085.35",
+     "ok": true
+    },
+    "tax": {
+     "pred": "65.1200",
+     "gold": "65.12",
+     "ok": true
+    },
+    "total": {
+     "pred": "1150.4700",
+     "gold": "1150.47",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_003.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10033",
+     "gold": "SI/10033",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-12",
+     "gold": "2025-03-12",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "LUMEN PRINT HOUSE",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1292.1000",
+     "gold": "1292.10",
+     "ok": true
+    },
+    "tax": {
+     "pred": "258.4200",
+     "gold": "258.42",
+     "ok": true
+    },
+    "total": {
+     "pred": "1550.5200",
+     "gold": "1550.52",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_004.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10036",
+     "gold": "SI/10036",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-09",
+     "gold": "2025-07-09",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "49.9000",
+     "gold": "49.90",
+     "ok": true
+    },
+    "tax": {
+     "pred": "4.1200",
+     "gold": "4.12",
+     "ok": true
+    },
+    "total": {
+     "pred": "54.0200",
+     "gold": "54.02",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_005.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10048",
+     "gold": "INV-10048",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-28",
+     "gold": "2025-09-28",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "ORCHARD CLEANING SUPPLIES",
+     "gold": "Orchard Cleaning Supplies",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "14573.1500",
+     "gold": "14573.15",
+     "ok": true
+    },
+    "tax": {
+     "pred": "874.3900",
+     "gold": "874.39",
+     "ok": true
+    },
+    "total": {
+     "pred": "15447.5400",
+     "gold": "15447.54",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_006.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10055",
+     "gold": "10055",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-25",
+     "gold": "2025-04-25",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "HARBOR & PINE STATIONERS",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "549.2800",
+     "gold": "549.28",
+     "ok": true
+    },
+    "tax": {
+     "pred": "32.9600",
+     "gold": "32.96",
+     "ok": true
+    },
+    "total": {
+     "pred": "582.2400",
+     "gold": "582.24",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_007.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10057",
+     "gold": "INV-10057",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-06",
+     "gold": "2025-07-06",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Delta Facilities Services",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "904.0800",
+     "gold": "904.08",
+     "ok": true
+    },
+    "tax": {
+     "pred": "54.2400",
+     "gold": "54.24",
+     "ok": true
+    },
+    "total": {
+     "pred": "958.3200",
+     "gold": "958.32",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_008.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10066",
+     "gold": "10066",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-13",
+     "gold": "2025-04-13",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Vantage IT Services",
+     "gold": "Vantage IT Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "4009.8700",
+     "gold": "4009.87",
+     "ok": true
+    },
+    "tax": {
+     "pred": "801.9700",
+     "gold": "801.97",
+     "ok": true
+    },
+    "total": {
+     "pred": "4811.8400",
+     "gold": "4811.84",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_009.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10070",
+     "gold": "10070",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-10",
+     "gold": "2025-04-10",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Meridian Tech Solutions",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Stark Industrial Group",
+     "gold": "Stark Industrial Group",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "9161.8100",
+     "gold": "9161.81",
+     "ok": true
+    },
+    "tax": {
+     "pred": "549.7100",
+     "gold": "549.71",
+     "ok": true
+    },
+    "total": {
+     "pred": "9711.5200",
+     "gold": "9711.52",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_010.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10083",
+     "gold": "INV-10083",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-19",
+     "gold": "2025-03-19",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "DELTA FACILITIES SERVICES",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1722.9900",
+     "gold": "1722.99",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "1722.9900",
+     "gold": "1722.99",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_011.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10084",
+     "gold": "SI/10084",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-30",
+     "gold": "2025-01-30",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "BRIGHTLINE OFFICE SUPPLY",
+     "gold": "Brightline Office Supply",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2628.2000",
+     "gold": "2628.20",
+     "ok": true
+    },
+    "tax": {
+     "pred": "604.4900",
+     "gold": "604.49",
+     "ok": true
+    },
+    "total": {
+     "pred": "3232.6900",
+     "gold": "3232.69",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_012.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10096",
+     "gold": "10096",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-02",
+     "gold": "2025-09-02",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "ORCHARD CLEANING SUPPLIES",
+     "gold": "Orchard Cleaning Supplies",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "571.9200",
+     "gold": "571.92",
+     "ok": true
+    },
+    "tax": {
+     "pred": "131.5400",
+     "gold": "131.54",
+     "ok": true
+    },
+    "total": {
+     "pred": "703.4600",
+     "gold": "703.46",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_013.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10098",
+     "gold": "SI/10098",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-04",
+     "gold": "2025-08-04",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "5234.9100",
+     "gold": "5234.91",
+     "ok": true
+    },
+    "tax": {
+     "pred": "994.6300",
+     "gold": "994.63",
+     "ok": true
+    },
+    "total": {
+     "pred": "6229.5400",
+     "gold": "6229.54",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_014.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10109",
+     "gold": "SI/10109",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-02",
+     "gold": "2025-08-02",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "KESTREL LOGISTICS GMBH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "10168.3300",
+     "gold": "10168.33",
+     "ok": true
+    },
+    "tax": {
+     "pred": "2033.6700",
+     "gold": "2033.67",
+     "ok": true
+    },
+    "total": {
+     "pred": "12202.0000",
+     "gold": "12202.00",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_015.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10112",
+     "gold": "INV-10112",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-10",
+     "gold": "2025-01-10",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "NORTHWIND TRADERS LTD",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Stark Industrial Group",
+     "gold": "Stark Industrial Group",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "121.6100",
+     "gold": "121.61",
+     "ok": true
+    },
+    "tax": {
+     "pred": "21.8900",
+     "gold": "21.89",
+     "ok": true
+    },
+    "total": {
+     "pred": "143.5000",
+     "gold": "143.50",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_016.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10119",
+     "gold": "SI/10119",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-22",
+     "gold": "2025-11-22",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Kestrel Logistics GmbH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2216.7600",
+     "gold": "2216.76",
+     "ok": true
+    },
+    "tax": {
+     "pred": "182.8800",
+     "gold": "182.88",
+     "ok": true
+    },
+    "total": {
+     "pred": "2399.6400",
+     "gold": "2399.64",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_017.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10127",
+     "gold": "SI/10127",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-18",
+     "gold": "2025-06-18",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "11368.4200",
+     "gold": "11368.42",
+     "ok": true
+    },
+    "tax": {
+     "pred": "2614.7400",
+     "gold": "2614.74",
+     "ok": true
+    },
+    "total": {
+     "pred": "13983.1600",
+     "gold": "13983.16",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_018.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10135",
+     "gold": "INV-10135",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-28",
+     "gold": "2025-10-28",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "MERIDIAN TECH SOLUTIONS",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "613.8100",
+     "gold": "613.81",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "613.8100",
+     "gold": "613.81",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_019.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10146",
+     "gold": "INV-10146",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-13",
+     "gold": "2025-11-13",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "COBALT CATERING LTD",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "482.4000",
+     "gold": "482.40",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "482.4000",
+     "gold": "482.40",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_020.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10147",
+     "gold": "10147",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-12",
+     "gold": "2025-11-12",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Summit Hardware Depot",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2988.7400",
+     "gold": "2988.74",
+     "ok": true
+    },
+    "tax": {
+     "pred": "537.9700",
+     "gold": "537.97",
+     "ok": true
+    },
+    "total": {
+     "pred": "3526.7100",
+     "gold": "3526.71",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_021.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10157",
+     "gold": "INV-10157",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-09",
+     "gold": "2025-10-09",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2639.4800",
+     "gold": "2639.48",
+     "ok": true
+    },
+    "tax": {
+     "pred": "527.9000",
+     "gold": "527.90",
+     "ok": true
+    },
+    "total": {
+     "pred": "3167.3800",
+     "gold": "3167.38",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_022.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10167",
+     "gold": "BL-2025-10167",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-29",
+     "gold": "2025-10-29",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Meridian Tech Solutions",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "4203.2100",
+     "gold": "4203.21",
+     "ok": true
+    },
+    "tax": {
+     "pred": "966.7400",
+     "gold": "966.74",
+     "ok": true
+    },
+    "total": {
+     "pred": "5169.9500",
+     "gold": "5169.95",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_023.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10168",
+     "gold": "BL-2025-10168",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-11",
+     "gold": "2025-07-11",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "VANTAGE IT SERVICES",
+     "gold": "Vantage IT Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "418.8800",
+     "gold": "418.88",
+     "ok": true
+    },
+    "tax": {
+     "pred": "83.7800",
+     "gold": "83.78",
+     "ok": true
+    },
+    "total": {
+     "pred": "502.6600",
+     "gold": "502.66",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_024.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10177",
+     "gold": "SI/10177",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-30",
+     "gold": "2025-08-30",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Meridian Tech Solutions",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "3327.8900",
+     "gold": "3327.89",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "3327.8900",
+     "gold": "3327.89",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_025.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10185",
+     "gold": "BL-2025-10185",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-20",
+     "gold": "2025-08-20",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Kestrel Logistics GmbH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Stark Industrial Group",
+     "gold": "Stark Industrial Group",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "824.4800",
+     "gold": "824.48",
+     "ok": true
+    },
+    "tax": {
+     "pred": "148.4100",
+     "gold": "148.41",
+     "ok": true
+    },
+    "total": {
+     "pred": "972.8900",
+     "gold": "972.89",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_026.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10191",
+     "gold": "SI/10191",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-26",
+     "gold": "2025-09-26",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1388.6600",
+     "gold": "1388.66",
+     "ok": true
+    },
+    "tax": {
+     "pred": "319.3900",
+     "gold": "319.39",
+     "ok": true
+    },
+    "total": {
+     "pred": "1708.0500",
+     "gold": "1708.05",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_027.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10197",
+     "gold": "INV-10197",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-18",
+     "gold": "2025-08-18",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "KESTREL LOGISTICS GMBH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "4757.0100",
+     "gold": "4757.01",
+     "ok": true
+    },
+    "tax": {
+     "pred": "713.5500",
+     "gold": "713.55",
+     "ok": true
+    },
+    "total": {
+     "pred": "5470.5600",
+     "gold": "5470.56",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_028.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10207",
+     "gold": "SI/10207",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-05",
+     "gold": "2025-06-05",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "VANTAGE IT SERVICES",
+     "gold": "Vantage IT Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "69.9200",
+     "gold": "69.92",
+     "ok": true
+    },
+    "tax": {
+     "pred": "12.5900",
+     "gold": "12.59",
+     "ok": true
+    },
+    "total": {
+     "pred": "82.5100",
+     "gold": "82.51",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_029.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10212",
+     "gold": "BL-2025-10212",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-03",
+     "gold": "2025-10-03",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Stark Industrial Group",
+     "gold": "Stark Industrial Group",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "126.6900",
+     "gold": "126.69",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "126.6900",
+     "gold": "126.69",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_030.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10222",
+     "gold": "SI/10222",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-27",
+     "gold": "2025-04-27",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "LUMEN PRINT HOUSE",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "247.9800",
+     "gold": "247.98",
+     "ok": true
+    },
+    "tax": {
+     "pred": "37.2000",
+     "gold": "37.20",
+     "ok": true
+    },
+    "total": {
+     "pred": "285.1800",
+     "gold": "285.18",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_031.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10228",
+     "gold": "BL-2025-10228",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-01",
+     "gold": "2025-06-01",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Kestrel Logistics GmbH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "75.0900",
+     "gold": "75.09",
+     "ok": true
+    },
+    "tax": {
+     "pred": "6.1900",
+     "gold": "6.19",
+     "ok": true
+    },
+    "total": {
+     "pred": "81.2800",
+     "gold": "81.28",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_032.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10237",
+     "gold": "BL-2025-10237",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-17",
+     "gold": "2025-01-17",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "422.8800",
+     "gold": "422.88",
+     "ok": true
+    },
+    "tax": {
+     "pred": "34.8900",
+     "gold": "34.89",
+     "ok": true
+    },
+    "total": {
+     "pred": "457.7700",
+     "gold": "457.77",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_033.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10238",
+     "gold": "BL-2025-10238",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-08",
+     "gold": "2025-06-08",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "55.6500",
+     "gold": "55.65",
+     "ok": true
+    },
+    "tax": {
+     "pred": "10.5700",
+     "gold": "10.57",
+     "ok": true
+    },
+    "total": {
+     "pred": "66.2200",
+     "gold": "66.22",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_034.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10251",
+     "gold": "SI/10251",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-19",
+     "gold": "2025-03-19",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "10276.4900",
+     "gold": "10276.49",
+     "ok": true
+    },
+    "tax": {
+     "pred": "2055.3000",
+     "gold": "2055.30",
+     "ok": true
+    },
+    "total": {
+     "pred": "12331.7900",
+     "gold": "12331.79",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_035.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10258",
+     "gold": "BL-2025-10258",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-19",
+     "gold": "2025-01-19",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Harbor & Pine Stationers",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "18037.9400",
+     "gold": "18037.94",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1082.2800",
+     "gold": "1082.28",
+     "ok": true
+    },
+    "total": {
+     "pred": "19120.2200",
+     "gold": "19120.22",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_036.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10261",
+     "gold": "INV-10261",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-26",
+     "gold": "2025-10-26",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Orchard Cleaning Supplies",
+     "gold": "Orchard Cleaning Supplies",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "40.6800",
+     "gold": "40.68",
+     "ok": true
+    },
+    "tax": {
+     "pred": "8.1400",
+     "gold": "8.14",
+     "ok": true
+    },
+    "total": {
+     "pred": "48.8200",
+     "gold": "48.82",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_037.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10267",
+     "gold": "SI/10267",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-17",
+     "gold": "2025-06-17",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Summit Hardware Depot",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "330.6900",
+     "gold": "330.69",
+     "ok": true
+    },
+    "tax": {
+     "pred": "49.6000",
+     "gold": "49.60",
+     "ok": true
+    },
+    "total": {
+     "pred": "380.2900",
+     "gold": "380.29",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_038.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10278",
+     "gold": "10278",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-22",
+     "gold": "2025-07-22",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "ORCHARD CLEANING SUPPLIES",
+     "gold": "Orchard Cleaning Supplies",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1537.8000",
+     "gold": "1537.80",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "1537.8000",
+     "gold": "1537.80",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_039.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10284",
+     "gold": "INV-10284",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-25",
+     "gold": "2025-03-25",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "KESTREL LOGISTICS GMBH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "660.0900",
+     "gold": "660.09",
+     "ok": true
+    },
+    "tax": {
+     "pred": "125.4200",
+     "gold": "125.42",
+     "ok": true
+    },
+    "total": {
+     "pred": "785.5100",
+     "gold": "785.51",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_00.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10292",
+     "gold": "10292",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-14",
+     "gold": "2025-11-14",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Harbor & Pine Stationers",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "991.4400",
+     "gold": "991.44",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "991.4400",
+     "gold": "991.44",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_00.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10299",
+     "gold": "INV-10299",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-15",
+     "gold": "2025-10-15",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1243.5200",
+     "gold": "1243.52",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "1243.5200",
+     "gold": "1243.52",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_00.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10302",
+     "gold": "SI/10302",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-29",
+     "gold": "2025-06-29",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "14126.5400",
+     "gold": "14126.54",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "14126.5400",
+     "gold": "14126.54",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_01.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10314",
+     "gold": "SI/10314",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-29",
+     "gold": "2025-09-29",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Delta Facilities Services",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2018.7600",
+     "gold": "2018.76",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "2018.7600",
+     "gold": "2018.76",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_01.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10316",
+     "gold": "10316",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-26",
+     "gold": "2025-10-26",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "4773.3600",
+     "gold": "4773.36",
+     "ok": true
+    },
+    "tax": {
+     "pred": "716.0000",
+     "gold": "716.00",
+     "ok": true
+    },
+    "total": {
+     "pred": "5489.3600",
+     "gold": "5489.36",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_01.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10326",
+     "gold": "BL-2025-10326",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-15",
+     "gold": "2025-10-15",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Orchard Cleaning Supplies",
+     "gold": "Orchard Cleaning Supplies",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "237.8700",
+     "gold": "237.87",
+     "ok": true
+    },
+    "tax": {
+     "pred": "45.2000",
+     "gold": "45.20",
+     "ok": true
+    },
+    "total": {
+     "pred": "283.0700",
+     "gold": "283.07",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_02.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10329",
+     "gold": "INV-10329",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-23",
+     "gold": "2025-03-23",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Summit Hardware Depot",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2.5300",
+     "gold": "2.53",
+     "ok": true
+    },
+    "tax": {
+     "pred": "0.4800",
+     "gold": "0.48",
+     "ok": true
+    },
+    "total": {
+     "pred": "3.0100",
+     "gold": "3.01",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_02.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10339",
+     "gold": "INV-10339",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-02",
+     "gold": "2025-09-02",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Lumen Print House",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "8749.3000",
+     "gold": "8749.30",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1312.3900",
+     "gold": "1312.39",
+     "ok": true
+    },
+    "total": {
+     "pred": "10061.6900",
+     "gold": "10061.69",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_02.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10346",
+     "gold": "BL-2025-10346",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-14",
+     "gold": "2025-07-14",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Orchard Cleaning Supplies",
+     "gold": "Orchard Cleaning Supplies",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "9553.5300",
+     "gold": "9553.53",
+     "ok": true
+    },
+    "tax": {
+     "pred": "2197.3100",
+     "gold": "2197.31",
+     "ok": true
+    },
+    "total": {
+     "pred": "11750.8400",
+     "gold": "11750.84",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_03.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10350",
+     "gold": "INV-10350",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-26",
+     "gold": "2025-06-26",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "337.9400",
+     "gold": "337.94",
+     "ok": true
+    },
+    "tax": {
+     "pred": "27.8800",
+     "gold": "27.88",
+     "ok": true
+    },
+    "total": {
+     "pred": "365.8200",
+     "gold": "365.82",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_03.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10363",
+     "gold": "INV-10363",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-13",
+     "gold": "2025-04-13",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "531.3200",
+     "gold": "531.32",
+     "ok": true
+    },
+    "tax": {
+     "pred": "95.6400",
+     "gold": "95.64",
+     "ok": true
+    },
+    "total": {
+     "pred": "626.9600",
+     "gold": "626.96",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_03.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10366",
+     "gold": "INV-10366",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-22",
+     "gold": "2025-06-22",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Meridian Tech Solutions",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "458.8400",
+     "gold": "458.84",
+     "ok": true
+    },
+    "tax": {
+     "pred": "105.5300",
+     "gold": "105.53",
+     "ok": true
+    },
+    "total": {
+     "pred": "564.3700",
+     "gold": "564.37",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_04.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10371",
+     "gold": "BL-2025-10371",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-28",
+     "gold": "2025-01-28",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Delta Facilities Services",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "5762.0900",
+     "gold": "5762.09",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1037.1800",
+     "gold": "1037.18",
+     "ok": true
+    },
+    "total": {
+     "pred": "6799.2700",
+     "gold": "6799.27",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_04.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10384",
+     "gold": "BL-2025-10384",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-22",
+     "gold": "2025-11-22",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "5716.1000",
+     "gold": "5716.10",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "5716.1000",
+     "gold": "5716.10",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_04.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10391",
+     "gold": "10391",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-28",
+     "gold": "2025-06-28",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Delta Facilities Services",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2492.0800",
+     "gold": "2492.08",
+     "ok": true
+    },
+    "tax": {
+     "pred": "448.5700",
+     "gold": "448.57",
+     "ok": true
+    },
+    "total": {
+     "pred": "2940.6500",
+     "gold": "2940.65",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_05.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10392",
+     "gold": "10392",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-02",
+     "gold": "2025-06-02",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Vantage IT Services",
+     "gold": "Vantage IT Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "9224.0500",
+     "gold": "9224.05",
+     "ok": true
+    },
+    "tax": {
+     "pred": "760.9800",
+     "gold": "760.98",
+     "ok": true
+    },
+    "total": {
+     "pred": "9985.0300",
+     "gold": "9985.03",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_05.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10404",
+     "gold": "BL-2025-10404",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-03",
+     "gold": "2025-01-03",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Summit Hardware Depot",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "6519.2800",
+     "gold": "6519.28",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1303.8600",
+     "gold": "1303.86",
+     "ok": true
+    },
+    "total": {
+     "pred": "7823.1400",
+     "gold": "7823.14",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_05.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10410",
+     "gold": "INV-10410",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-05",
+     "gold": "2025-08-05",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Lumen Print House",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1677.6700",
+     "gold": "1677.67",
+     "ok": true
+    },
+    "tax": {
+     "pred": "100.6600",
+     "gold": "100.66",
+     "ok": true
+    },
+    "total": {
+     "pred": "1778.3300",
+     "gold": "1778.33",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_06.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10417",
+     "gold": "10417",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-06",
+     "gold": "2025-10-06",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Bluepeak Packaging Co",
+     "gold": "Bluepeak Packaging Co",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1035.3000",
+     "gold": "1035.30",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "1035.3000",
+     "gold": "1035.30",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_06.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10422",
+     "gold": "10422",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-29",
+     "gold": "2025-08-29",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "12709.2400",
+     "gold": "12709.24",
+     "ok": true
+    },
+    "tax": {
+     "pred": "762.5500",
+     "gold": "762.55",
+     "ok": true
+    },
+    "total": {
+     "pred": "13471.7900",
+     "gold": "13471.79",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_06.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10433",
+     "gold": "SI/10433",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-17",
+     "gold": "2025-07-17",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Kestrel Logistics GmbH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "4483.1200",
+     "gold": "4483.12",
+     "ok": true
+    },
+    "tax": {
+     "pred": "806.9600",
+     "gold": "806.96",
+     "ok": true
+    },
+    "total": {
+     "pred": "5290.0800",
+     "gold": "5290.08",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_07.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10435",
+     "gold": "INV-10435",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-03",
+     "gold": "2025-08-03",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Vantage IT Services",
+     "gold": "Vantage IT Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "6070.4200",
+     "gold": "6070.42",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1092.6800",
+     "gold": "1092.68",
+     "ok": true
+    },
+    "total": {
+     "pred": "7163.1000",
+     "gold": "7163.10",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_07.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10447",
+     "gold": "BL-2025-10447",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-02-18",
+     "gold": "2025-02-18",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Kestrel Logistics GmbH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "203.7700",
+     "gold": "203.77",
+     "ok": true
+    },
+    "tax": {
+     "pred": "36.6800",
+     "gold": "36.68",
+     "ok": true
+    },
+    "total": {
+     "pred": "240.4500",
+     "gold": "240.45",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_07.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10450",
+     "gold": "INV-10450",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-15",
+     "gold": "2025-04-15",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Harbor & Pine Stationers",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1897.2500",
+     "gold": "1897.25",
+     "ok": true
+    },
+    "tax": {
+     "pred": "360.4800",
+     "gold": "360.48",
+     "ok": true
+    },
+    "total": {
+     "pred": "2257.7300",
+     "gold": "2257.73",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_08.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10458",
+     "gold": "10458",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-08",
+     "gold": "2025-01-08",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Lumen Print House",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "8549.6900",
+     "gold": "8549.69",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1624.4400",
+     "gold": "1624.44",
+     "ok": true
+    },
+    "total": {
+     "pred": "10174.1300",
+     "gold": "10174.13",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_08.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10462",
+     "gold": "INV-10462",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-27",
+     "gold": "2025-01-27",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "6030.1200",
+     "gold": "6030.12",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1386.9300",
+     "gold": "1386.93",
+     "ok": true
+    },
+    "total": {
+     "pred": "7417.0500",
+     "gold": "7417.05",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_08.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10471",
+     "gold": "BL-2025-10471",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-02",
+     "gold": "2025-08-02",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Summit Hardware Depot",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "3896.7600",
+     "gold": "3896.76",
+     "ok": true
+    },
+    "tax": {
+     "pred": "321.4800",
+     "gold": "321.48",
+     "ok": true
+    },
+    "total": {
+     "pred": "4218.2400",
+     "gold": "4218.24",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_09.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10477",
+     "gold": "BL-2025-10477",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-04",
+     "gold": "2025-11-04",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Lumen Print House",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Riverside Clinics",
+     "gold": "Riverside Clinics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1357.4000",
+     "gold": "1357.40",
+     "ok": true
+    },
+    "tax": {
+     "pred": "271.4800",
+     "gold": "271.48",
+     "ok": true
+    },
+    "total": {
+     "pred": "1628.8800",
+     "gold": "1628.88",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_09.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10488",
+     "gold": "INV-10488",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-30",
+     "gold": "2025-04-30",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Lumen Print House",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2688.6600",
+     "gold": "2688.66",
+     "ok": true
+    },
+    "tax": {
+     "pred": "483.9600",
+     "gold": "483.96",
+     "ok": true
+    },
+    "total": {
+     "pred": "3172.6200",
+     "gold": "3172.62",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "synthetic_batch_09.pdf",
+   "source": "synthetic",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10491",
+     "gold": "10491",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-25",
+     "gold": "2025-09-25",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Harbor & Pine Stationers",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Stark Industrial Group",
+     "gold": "Stark Industrial Group",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2400.3100",
+     "gold": "2400.31",
+     "ok": true
+    },
+    "tax": {
+     "pred": "432.0600",
+     "gold": "432.06",
+     "ok": true
+    },
+    "total": {
+     "pred": "2832.3700",
+     "gold": "2832.37",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_000.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10497",
+     "gold": "INV-10497",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-09-23",
+     "gold": "2025-09-23",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "HARBOR & PINE STATIONERS",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1487.9200",
+     "gold": "1487.92",
+     "ok": true
+    },
+    "tax": {
+     "pred": "282.7000",
+     "gold": "282.70",
+     "ok": true
+    },
+    "total": {
+     "pred": "1770.6200",
+     "gold": "1770.62",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_001.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10508",
+     "gold": "INV-10508",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-21",
+     "gold": "2025-04-21",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "DELTA FACILITIES SERVICES",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Pioneer Home Care",
+     "gold": "Pioneer Home Care",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "18509.4000",
+     "gold": "18509.40",
+     "ok": true
+    },
+    "tax": {
+     "pred": "4257.1600",
+     "gold": "4257.16",
+     "ok": true
+    },
+    "total": {
+     "pred": "22766.5600",
+     "gold": "22766.56",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_002.pdf",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10517",
+     "gold": "BL-2025-10517",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-05-27",
+     "gold": "2025-05-27",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Harbor & Pine Stationers",
+     "gold": "Harbor & Pine Stationers",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "5599.0700",
+     "gold": "5599.07",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1007.8300",
+     "gold": "1007.83",
+     "ok": true
+    },
+    "total": {
+     "pred": "6606.9000",
+     "gold": "6606.90",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_003.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10522",
+     "gold": "10522",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-10-11",
+     "gold": "2025-10-11",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Kestrel Logistics GmbH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "5765.0700",
+     "gold": "5765.07",
+     "ok": true
+    },
+    "tax": {
+     "pred": "345.9000",
+     "gold": "345.90",
+     "ok": true
+    },
+    "total": {
+     "pred": "6110.9700",
+     "gold": "6110.97",
+     "ok": true
+    },
+    "currency": {
+     "pred": "MYR",
+     "gold": "MYR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_004.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10531",
+     "gold": "SI/10531",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-09",
+     "gold": "2025-04-09",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Delta Facilities Services",
+     "gold": "Delta Facilities Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "3931.1800",
+     "gold": "3931.18",
+     "ok": true
+    },
+    "tax": {
+     "pred": "324.3200",
+     "gold": "324.32",
+     "ok": true
+    },
+    "total": {
+     "pred": "4255.5000",
+     "gold": "4255.50",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_005.pdf",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10533",
+     "gold": "SI/10533",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-24",
+     "gold": "2025-08-24",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "VANTAGE IT SERVICES",
+     "gold": "Vantage IT Services",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "279.7800",
+     "gold": "279.78",
+     "ok": true
+    },
+    "tax": {
+     "pred": "50.3600",
+     "gold": "50.36",
+     "ok": true
+    },
+    "total": {
+     "pred": "330.1400",
+     "gold": "330.14",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_006.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10542",
+     "gold": "BL-2025-10542",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-08-20",
+     "gold": "2025-08-20",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "LUMEN PRINT HOUSE",
+     "gold": "Lumen Print House",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2762.5800",
+     "gold": "2762.58",
+     "ok": true
+    },
+    "tax": {
+     "pred": "227.9100",
+     "gold": "227.91",
+     "ok": true
+    },
+    "total": {
+     "pred": "2990.4900",
+     "gold": "2990.49",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_007.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10551",
+     "gold": "BL-2025-10551",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-04-20",
+     "gold": "2025-04-20",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "BRIGHTLINE OFFICE SUPPLY",
+     "gold": "Brightline Office Supply",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "1107.5300",
+     "gold": "1107.53",
+     "ok": true
+    },
+    "tax": {
+     "pred": "254.7300",
+     "gold": "254.73",
+     "ok": true
+    },
+    "total": {
+     "pred": "1362.2600",
+     "gold": "1362.26",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_008.pdf",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10557",
+     "gold": "SI/10557",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-02",
+     "gold": "2025-07-02",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Meridian Tech Solutions",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "114.2400",
+     "gold": "114.24",
+     "ok": true
+    },
+    "tax": {
+     "pred": "17.1400",
+     "gold": "17.14",
+     "ok": true
+    },
+    "total": {
+     "pred": "131.3800",
+     "gold": "131.38",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_009.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10563",
+     "gold": "BL-2025-10563",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-05-22",
+     "gold": "2025-05-22",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Umbrella Health Ltd",
+     "gold": "Umbrella Health Ltd",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "2319.2500",
+     "gold": "2319.25",
+     "ok": true
+    },
+    "tax": {
+     "pred": "440.6600",
+     "gold": "440.66",
+     "ok": true
+    },
+    "total": {
+     "pred": "2759.9100",
+     "gold": "2759.91",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_010.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10567",
+     "gold": "INV-10567",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-04",
+     "gold": "2025-03-04",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Wayne Logistics",
+     "gold": "Wayne Logistics",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "3057.3100",
+     "gold": "3057.31",
+     "ok": true
+    },
+    "tax": {
+     "pred": "580.8900",
+     "gold": "580.89",
+     "ok": true
+    },
+    "total": {
+     "pred": "3638.2000",
+     "gold": "3638.20",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_011.pdf",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10576",
+     "gold": "10576",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-24",
+     "gold": "2025-11-24",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "NORTHWIND TRADERS LTD",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "154.7000",
+     "gold": "154.70",
+     "ok": true
+    },
+    "tax": {
+     "pred": "35.5800",
+     "gold": "35.58",
+     "ok": true
+    },
+    "total": {
+     "pred": "190.2800",
+     "gold": "190.28",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_012.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10584",
+     "gold": "INV-10584",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-03",
+     "gold": "2025-03-03",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Northwind Traders Ltd",
+     "gold": "Northwind Traders Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "6521.5000",
+     "gold": "6521.50",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1239.0900",
+     "gold": "1239.09",
+     "ok": true
+    },
+    "total": {
+     "pred": "7760.5900",
+     "gold": "7760.59",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_013.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10589",
+     "gold": "INV-10589",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-01-24",
+     "gold": "2025-01-24",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Initrode Holdings",
+     "gold": "Initrode Holdings",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "8680.2400",
+     "gold": "8680.24",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1302.0400",
+     "gold": "1302.04",
+     "ok": true
+    },
+    "total": {
+     "pred": "9982.2800",
+     "gold": "9982.28",
+     "ok": true
+    },
+    "currency": {
+     "pred": "BDT",
+     "gold": "BDT",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_014.pdf",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "SI/10596",
+     "gold": "SI/10596",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-07-06",
+     "gold": "2025-07-06",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "SUMMIT HARDWARE DEPOT",
+     "gold": "Summit Hardware Depot",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "4513.1500",
+     "gold": "4513.15",
+     "ok": true
+    },
+    "tax": {
+     "pred": "857.5000",
+     "gold": "857.50",
+     "ok": true
+    },
+    "total": {
+     "pred": "5370.6500",
+     "gold": "5370.65",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_015.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10607",
+     "gold": "INV-10607",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-11-18",
+     "gold": "2025-11-18",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "MERIDIAN TECH SOLUTIONS",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Stark Industrial Group",
+     "gold": "Stark Industrial Group",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "11767.3400",
+     "gold": "11767.34",
+     "ok": true
+    },
+    "tax": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "total": {
+     "pred": "11767.3400",
+     "gold": "11767.34",
+     "ok": true
+    },
+    "currency": {
+     "pred": "USD",
+     "gold": "USD",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_016.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "10611",
+     "gold": "10611",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-14",
+     "gold": "2025-06-14",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "KESTREL LOGISTICS GMBH",
+     "gold": "Kestrel Logistics GmbH",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": null,
+     "gold": null,
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "3228.4600",
+     "gold": "3228.46",
+     "ok": true
+    },
+    "tax": {
+     "pred": "645.6900",
+     "gold": "645.69",
+     "ok": true
+    },
+    "total": {
+     "pred": "3874.1500",
+     "gold": "3874.15",
+     "ok": true
+    },
+    "currency": {
+     "pred": "GBP",
+     "gold": "GBP",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_017.pdf",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10618",
+     "gold": "INV-10618",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-03-10",
+     "gold": "2025-03-10",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Cobalt Catering Ltd",
+     "gold": "Cobalt Catering Ltd",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "6378.6800",
+     "gold": "6378.68",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1148.1600",
+     "gold": "1148.16",
+     "ok": true
+    },
+    "total": {
+     "pred": "7526.8400",
+     "gold": "7526.84",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_018.jpg",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "INV-10624",
+     "gold": "INV-10624",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-05-17",
+     "gold": "2025-05-17",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Meridian Tech Solutions",
+     "gold": "Meridian Tech Solutions",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Globex Corporation",
+     "gold": "Globex Corporation",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "7897.5000",
+     "gold": "7897.50",
+     "ok": true
+    },
+    "tax": {
+     "pred": "1421.5500",
+     "gold": "1421.55",
+     "ok": true
+    },
+    "total": {
+     "pred": "9319.0500",
+     "gold": "9319.05",
+     "ok": true
+    },
+    "currency": {
+     "pred": "INR",
+     "gold": "INR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "scanned_019.png",
+   "source": "synthetic-scan",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "invoice_number": {
+     "pred": "BL-2025-10631",
+     "gold": "BL-2025-10631",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2025-06-29",
+     "gold": "2025-06-29",
+     "ok": true
+    },
+    "supplier_name": {
+     "pred": "Brightline Office Supply",
+     "gold": "Brightline Office Supply",
+     "ok": true
+    },
+    "customer_name": {
+     "pred": "Acorn Care Services",
+     "gold": "Acorn Care Services",
+     "ok": true
+    },
+    "subtotal": {
+     "pred": "734.4800",
+     "gold": "734.48",
+     "ok": true
+    },
+    "tax": {
+     "pred": "139.5500",
+     "gold": "139.55",
+     "ok": true
+    },
+    "total": {
+     "pred": "874.0300",
+     "gold": "874.03",
+     "ok": true
+    },
+    "currency": {
+     "pred": "EUR",
+     "gold": "EUR",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_000.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "uncertain",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "BOOK TA .K (TAMAN DAYA) SDN BHD",
+     "gold": "BOOK TA .K (TAMAN DAYA) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-12-25",
+     "gold": "2018-12-25",
+     "ok": true
+    },
+    "total": {
+     "pred": "9.0000",
+     "gold": "9.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_001.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "referee",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "INDAH GIFT & HOME DECO",
+     "gold": "INDAH GIFT & HOME DECO",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-10-19",
+     "gold": "2018-10-19",
+     "ok": true
+    },
+    "total": {
+     "pred": "60.3000",
+     "gold": "60.30",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_002.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "uncertain",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "uncertain",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR D.I.Y. (JOHOR) SDN BHD",
+     "gold": "MR D.I.Y. (JOHOR) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2019-01-12",
+     "gold": "2019-01-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "33.9000",
+     "gold": "33.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_003.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "YONGFATT ENTERPRISE",
+     "gold": "YONGFATT ENTERPRISE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-12-25",
+     "gold": "2018-12-25",
+     "ok": true
+    },
+    "total": {
+     "pred": "80.9000",
+     "gold": "80.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_004.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR D.I.Y. (M) SDN BHD",
+     "gold": "MR D.I.Y. (M) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-11-18",
+     "gold": "2018-11-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "30.9000",
+     "gold": "30.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_005.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "referee",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "disputed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "ABC HO TRADING",
+     "gold": "ABC HO TRADING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2019-01-09",
+     "gold": "2019-01-09",
+     "ok": true
+    },
+    "total": {
+     "pred": "31.0000",
+     "gold": "31.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_006.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "disputed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SOON HUAT MACHINERY ENTERPRISE",
+     "gold": "SOON HUAT MACHINERY ENTERPRISE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2019-01-11",
+     "gold": "2019-01-11",
+     "ok": true
+    },
+    "total": {
+     "pred": "327.0000",
+     "gold": "327.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_007.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "S.H.H. MOTOR ( SUNGAI RENGIT ) SDN. BHD.",
+     "gold": "S.H.H. MOTOR (SUNGAI RENGIT) SDN. BHD.",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2019-01-23",
+     "gold": "2019-01-23",
+     "ok": true
+    },
+    "total": {
+     "pred": "20.0000",
+     "gold": "20.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_008.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PERNIAGAAN ZHENG HUI",
+     "gold": "PERNIAGAAN ZHENG HUI",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-12",
+     "gold": "2018-02-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "112.4500",
+     "gold": "112.45",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_009.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "uncertain",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Gerbang Alaf Restaurants Sdn Bhd",
+     "gold": "GERBANG ALAF RESTAURANTS SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-18",
+     "gold": "2018-01-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "26.6000",
+     "gold": "26.60",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_010.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SAM SAM TRADING CO",
+     "gold": "SAM SAM TRADING CO",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-29",
+     "gold": "2017-12-29",
+     "ok": true
+    },
+    "total": {
+     "pred": "14.1000",
+     "gold": "14.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_011.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "AIK HUAT HARDWARE ENTERPRISE (SETIA ALAM) SDN BHD",
+     "gold": "AIK HUAT HARDWARE ENTERPRISE (SETIA ALAM) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-06-15",
+     "gold": "2017-06-15",
+     "ok": true
+    },
+    "total": {
+     "pred": "15.0000",
+     "gold": "15.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_012.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "HOME MASTER HARDWARE & ELECTRICAL",
+     "gold": "HOME MASTER HARDWARE & ELECTRICAL",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-22",
+     "gold": "2017-12-22",
+     "ok": true
+    },
+    "total": {
+     "pred": "15.9000",
+     "gold": "15.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_013.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "RESTORAN HASSANBISTRO",
+     "gold": "RESTORAN HASSANBISTRO",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-28",
+     "gold": "2017-12-28",
+     "ok": true
+    },
+    "total": {
+     "pred": "15.0000",
+     "gold": "15.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_014.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "ASIA MART",
+     "gold": "ASIA MART",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-22",
+     "gold": "2017-12-22",
+     "ok": true
+    },
+    "total": {
+     "pred": "32.7000",
+     "gold": "32.70",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_015.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "HOME MASTER HARDWARE & ELECTRICAL",
+     "gold": "HOME MASTER HARDWARE & ELECTRICAL",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-22",
+     "gold": "2017-12-22",
+     "ok": true
+    },
+    "total": {
+     "pred": "15.9000",
+     "gold": "15.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_016.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIGHTROOM GALLERY SDN BHD",
+     "gold": "LIGHTROOM GALLERY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-20",
+     "gold": "2017-12-20",
+     "ok": true
+    },
+    "total": {
+     "pred": "73.0000",
+     "gold": "73.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_017.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "referee",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIGHTROOM GALLERY SDN BHD",
+     "gold": "LIGHTROOM GALLERY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-11-20",
+     "gold": "2017-11-20",
+     "ok": true
+    },
+    "total": {
+     "pred": "39.8000",
+     "gold": "39.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_018.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIGHTROOM GALLERY SDN BHD",
+     "gold": "LIGHTROOM GALLERY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-20",
+     "gold": "2017-12-20",
+     "ok": true
+    },
+    "total": {
+     "pred": "73.0000",
+     "gold": "73.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_019.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Shell ISNI PETRO TRADING",
+     "gold": "SHELL ISNI PETRO TRADING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-18",
+     "gold": "2018-03-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "86.0000",
+     "gold": "86.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_020.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SYL ROASTED DELIGHTS SDN. BHD.",
+     "gold": "SYL ROASTED DELIGHTS SDN. BHD.",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-06",
+     "gold": "2018-03-06",
+     "ok": true
+    },
+    "total": {
+     "pred": "54.5000",
+     "gold": "54.50",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_021.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TEO HENG STATIONERY & BOOKS",
+     "gold": "TEO HENG STATIONERY & BOOKS",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-18",
+     "gold": "2018-01-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "4.9000",
+     "gold": "4.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_022.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "FUYI MINI MARKET",
+     "gold": "FUYI MINI MARKET",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-25",
+     "gold": "2018-01-25",
+     "ok": true
+    },
+    "total": {
+     "pred": "9.0000",
+     "gold": "9.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_023.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TEO HENG STATIONERY & BOOKS",
+     "gold": "TEO HENG STATIONERY & BOOKS",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-17",
+     "gold": "2018-01-17",
+     "ok": true
+    },
+    "total": {
+     "pred": "27.5500",
+     "gold": "27.55",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_024.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TEO HENG STATIONERY & BOOKS",
+     "gold": "TEO HENG STATIONERY & BOOKS",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-15",
+     "gold": "2018-01-15",
+     "ok": true
+    },
+    "total": {
+     "pred": "55.1000",
+     "gold": "55.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_025.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TEO HENG STATIONERY & BOOKS",
+     "gold": "TEO HENG STATIONERY & BOOKS",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-23",
+     "gold": "2018-01-23",
+     "ok": true
+    },
+    "total": {
+     "pred": "18.0000",
+     "gold": "18.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_026.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "uncertain",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TEO HENG STATIONERY & BOOKS",
+     "gold": "TED HENG STATIONERY & BOOKS",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-12",
+     "gold": "2018-02-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "153.3500",
+     "gold": "153.35",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_027.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR. D.I.Y. (M) SDN BHD",
+     "gold": "MR. D.I.Y. (M) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-14",
+     "gold": "2018-03-14",
+     "ok": true
+    },
+    "total": {
+     "pred": "37.1000",
+     "gold": "37.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_028.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "99 SPEED MART S/B",
+     "gold": "99 SPEED MART S/B",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-24",
+     "gold": "2018-01-24",
+     "ok": true
+    },
+    "total": {
+     "pred": "2.5000",
+     "gold": "2.50",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_029.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "C W KHOO HARDWARE SDN BHD",
+     "gold": "C W KHOO HARDWARE SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-01",
+     "gold": "2018-03-01",
+     "ok": true
+    },
+    "total": {
+     "pred": "21.2000",
+     "gold": "21.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_030.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-05",
+     "gold": "2018-03-05",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "$8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_031.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "AEON CO. (M) BHD",
+     "gold": "AEON CO. (M) BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-06",
+     "gold": "2018-03-06",
+     "ok": true
+    },
+    "total": {
+     "pred": "75.0000",
+     "gold": "75.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_032.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-03",
+     "gold": "2018-03-03",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "$8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_033.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-10",
+     "gold": "2018-03-10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_034.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PERNIAGAAN ZHENG HUI",
+     "gold": "PERNIAGAAN ZHENG HUI",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-09",
+     "gold": "2018-03-09",
+     "ok": true
+    },
+    "total": {
+     "pred": "332.3000",
+     "gold": "332.30",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_035.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-12",
+     "gold": "2018-03-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "$8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_036.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-14",
+     "gold": "2018-03-14",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "$8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_037.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "WARAKUYA PERMAS CITY SDN BHD",
+     "gold": "WARAKUYA PERMAS CITY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-10",
+     "gold": "2018-03-10",
+     "ok": true
+    },
+    "total": {
+     "pred": "57.8000",
+     "gold": "57.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_038.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "YHM Aeon Tebrau City",
+     "gold": "YHM AEON TEBRAU CITY",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-11",
+     "gold": "2018-03-11",
+     "ok": true
+    },
+    "total": {
+     "pred": "13.1000",
+     "gold": "13.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_039.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "BREWERY TAP",
+     "gold": "OWNER BY CASTLE BLUE S/B",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-30",
+     "gold": "2018-03-30",
+     "ok": true
+    },
+    "total": {
+     "pred": "189.7500",
+     "gold": "189.75",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_040.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "uncertain",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "THREE STOOGES BISTRO & CAFE",
+     "gold": "THREE STOOGES",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-12",
+     "gold": "2018-03-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "343.9500",
+     "gold": "343.95",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_041.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "THREE STOOGES BISTRO & CAFE",
+     "gold": "THREE STOOGES",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-03",
+     "gold": "2018-03-03",
+     "ok": true
+    },
+    "total": {
+     "pred": "174.9000",
+     "gold": "174.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_042.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Geoventure Taste Of The World Sdn Bhd",
+     "gold": "TASTE OF THE WORLD SDN BHD",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-05",
+     "gold": "2018-03-05",
+     "ok": true
+    },
+    "total": {
+     "pred": "64.1500",
+     "gold": "64.15",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_043.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "uncertain",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "32 PUB & BISTRO own by CNU TRADING",
+     "gold": "32 PUB & BISTRO OWN BY CNU TRADING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-10",
+     "gold": "2018-03-10",
+     "ok": true
+    },
+    "total": {
+     "pred": "190.0000",
+     "gold": "190.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_044.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-18",
+     "gold": "2018-03-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.6000",
+     "gold": "$8.60",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_045.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-27",
+     "gold": "2018-03-27",
+     "ok": true
+    },
+    "total": {
+     "pred": "6.9000",
+     "gold": "$6.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_046.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PASAR MINI JIN SENG",
+     "gold": "PASAR MINI JIN SENG",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-18",
+     "gold": "2018-03-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "28.6000",
+     "gold": "28.60",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_047.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "uncertain",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "RESTAURANT SIN DU",
+     "gold": "RESTAURANT SIN DU",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-09",
+     "gold": "2018-03-09",
+     "ok": true
+    },
+    "total": {
+     "pred": "170.0000",
+     "gold": "170.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_048.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "YONG TAT HARDWARE TRADING",
+     "gold": "YONG TAT HARDWARE TRADING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-13",
+     "gold": "2018-03-13",
+     "ok": true
+    },
+    "total": {
+     "pred": "100.9000",
+     "gold": "100.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_049.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PERNIAGAAN ZHENG HUI",
+     "gold": "PERNIAGAAN ZHENG HUI",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-15",
+     "gold": "2018-03-15",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.0000",
+     "gold": "8.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_050.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Timeless Kitchenette Sdn Bhd",
+     "gold": "TIMELESS KITCHENETTE SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-23",
+     "gold": "2018-03-23",
+     "ok": true
+    },
+    "total": {
+     "pred": "593.1000",
+     "gold": "593.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_051.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-22",
+     "gold": "2018-03-22",
+     "ok": true
+    },
+    "total": {
+     "pred": "7.6000",
+     "gold": "$7.60",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_052.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MYNEWS RETAIL SB(306295-X) FKA BISON STORES SB",
+     "gold": "PAGOH REST AND SERVICE AREA",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-23",
+     "gold": "2018-03-23",
+     "ok": true
+    },
+    "total": {
+     "pred": "10.0000",
+     "gold": "10.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_053.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "disputed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-24",
+     "gold": "2018-03-24",
+     "ok": true
+    },
+    "total": {
+     "pred": "9.2000",
+     "gold": "$9.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_054.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "agreed",
+    "invoice_date": "uncertain",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "CARREFOUR RESTAURANT",
+     "gold": "CARREFOUR RESTAURANT",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-20",
+     "gold": "2018-03-20",
+     "ok": true
+    },
+    "total": {
+     "pred": "13.8000",
+     "gold": "13.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_055.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-19",
+     "gold": "2018-03-19",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "$8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_056.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-21",
+     "gold": "2018-03-21",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.7000",
+     "gold": "$8.70",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_057.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "uncertain",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-29",
+     "gold": "2018-03-29",
+     "ok": true
+    },
+    "total": {
+     "pred": "7.1000",
+     "gold": "$7.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_058.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "gold": "UNIHAKKA INTERNATIONAL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-30",
+     "gold": "2018-03-30",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "$8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_059.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Triple Six Point Enterprise 666",
+     "gold": "TRIPLE SIX POINT ENTERPRISE 666",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-25",
+     "gold": "2018-03-25",
+     "ok": true
+    },
+    "total": {
+     "pred": "7.6000",
+     "gold": "7.60",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_060.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "BENS INDEPENDENT GROCER SDN. BHD",
+     "gold": "BENS INDEPENDENT GROCER SDN. BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-12",
+     "gold": "2018-03-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "77.2000",
+     "gold": "77.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_061.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Nando's Chickenland Malaysia Sdn Bhd",
+     "gold": "NANDO'S CHICKENLAND MALAYSIA SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-28",
+     "gold": "2018-03-28",
+     "ok": true
+    },
+    "total": {
+     "pred": "129.3000",
+     "gold": "129.30",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_062.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "99 SPEED MART S/B",
+     "gold": "99 SPEED MART S/B",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-19",
+     "gold": "2018-03-19",
+     "ok": true
+    },
+    "total": {
+     "pred": "11.4000",
+     "gold": "11.40",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_063.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PETRODELI ENTERPRISE",
+     "gold": "PETRODELI ENTERPRISE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-26",
+     "gold": "2018-02-26",
+     "ok": true
+    },
+    "total": {
+     "pred": "85.5400",
+     "gold": "85.54",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_064.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SUN WONG KUT SDN BHD",
+     "gold": "SUN WONG KUT SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-21",
+     "gold": "2018-02-21",
+     "ok": true
+    },
+    "total": {
+     "pred": "88.1700",
+     "gold": "88.17",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_065.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "uncertain",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "RESTAURANT JIAWEI",
+     "gold": "RESTAURANT JIAWEI JIAWEI HOUSE",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2018-03-09",
+     "gold": "2018-03-09",
+     "ok": true
+    },
+    "total": {
+     "pred": "65.2000",
+     "gold": "65.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_066.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PASARAYA BORONG PINTAR SDN BHD",
+     "gold": "PASARAYA BORONG PINTAR SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-14",
+     "gold": "2018-03-14",
+     "ok": true
+    },
+    "total": {
+     "pred": "8.2000",
+     "gold": "8.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_067.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIAN CHI PU TIAN VEGETARIAN RESTAURANT SDN BHD",
+     "gold": "LIAN CHI PU TIAN VEGETARIAN RESTAURANT SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-06",
+     "gold": "2018-01-06",
+     "ok": true
+    },
+    "total": {
+     "pred": "53.5500",
+     "gold": "53.55",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_068.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "PASARAYA BORONG PINTAR SDN BHD",
+     "gold": "PASARAYA BORONG PINTAR SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-04",
+     "gold": "2018-03-04",
+     "ok": true
+    },
+    "total": {
+     "pred": "3.2000",
+     "gold": "3.20",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_069.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "99 SPEED MART S/B",
+     "gold": "99 SPEED MART S/B",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-20",
+     "gold": "2018-02-20",
+     "ok": true
+    },
+    "total": {
+     "pred": "9.9000",
+     "gold": "9.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_070.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "uncertain",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "99 SPEED MART S/B",
+     "gold": "99 SPEED MART S/B",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-05",
+     "gold": "2018-02-05",
+     "ok": true
+    },
+    "total": {
+     "pred": "141.5000",
+     "gold": "141.50",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_071.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "AEON CO. (M) BHD",
+     "gold": "AEON CO. (M) BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-19",
+     "gold": "2018-02-19",
+     "ok": true
+    },
+    "total": {
+     "pred": "17.7000",
+     "gold": "17.70",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_072.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "disputed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "POPULAR BOOK CO. (M) SDN BHD",
+     "gold": "POPULAR BOOK CO. (M) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-01",
+     "gold": "2018-03-01",
+     "ok": true
+    },
+    "total": {
+     "pred": "49.4000",
+     "gold": "49.40",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_073.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIAN HING STATIONERY SDN BHD",
+     "gold": "LIAN HING STATIONERY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-27",
+     "gold": "2018-03-27",
+     "ok": true
+    },
+    "total": {
+     "pred": "79.5000",
+     "gold": "79.50",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_074.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "GL HANDICRAFT & TAILORING",
+     "gold": "GL HANDICRAFT & TAIL ORING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-20",
+     "gold": "2018-03-20",
+     "ok": true
+    },
+    "total": {
+     "pred": "102.0000",
+     "gold": "102.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_075.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIAN HING STATIONERY SDN BHD",
+     "gold": "LIAN HING STATIONERY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-30",
+     "gold": "2018-03-30",
+     "ok": true
+    },
+    "total": {
+     "pred": "159.0000",
+     "gold": "159.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_076.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "LIAN HING STATIONERY SDN BHD",
+     "gold": "LIAN HING STATIONERY SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-27",
+     "gold": "2018-03-27",
+     "ok": true
+    },
+    "total": {
+     "pred": "12.0000",
+     "gold": "12.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_077.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "Banh Mi CafE",
+     "gold": "BANH MI CAFE SDN BHD",
+     "ok": false
+    },
+    "invoice_date": {
+     "pred": "2017-10-29",
+     "gold": "2017-10-29",
+     "ok": true
+    },
+    "total": {
+     "pred": "23.2500",
+     "gold": "23.25",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_078.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "disputed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "THAI DELICIOUS RESTAURANT",
+     "gold": "THAI DELICIOUS RESTAURANT",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-02-02",
+     "gold": "2017-02-02",
+     "ok": true
+    },
+    "total": {
+     "pred": "92.8000",
+     "gold": "92.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_079.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "referee"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR.D.I.Y(M)SDN BHD",
+     "gold": "MR.D.I.Y(M)SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-09-19",
+     "gold": "2017-09-19",
+     "ok": true
+    },
+    "total": {
+     "pred": "15.9000",
+     "gold": "15.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_080.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "HON HWA HARDWARE TRADING",
+     "gold": "HON HWA HARDWARE TRADING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-09-21",
+     "gold": "2017-09-21",
+     "ok": true
+    },
+    "total": {
+     "pred": "10.4000",
+     "gold": "10.40",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_081.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR. D.I.Y. SDN BHD",
+     "gold": "MR. D.I.Y. SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-11-24",
+     "gold": "2017-11-24",
+     "ok": true
+    },
+    "total": {
+     "pred": "3.9000",
+     "gold": "RM 3.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_082.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "HON HWA HARDWARE TRADING",
+     "gold": "HON HWA HARDWARE TRADING",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-02-08",
+     "gold": "2017-02-08",
+     "ok": true
+    },
+    "total": {
+     "pred": "277.0000",
+     "gold": "277.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_083.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "VIVOPAC MARKETING SDN BHD",
+     "gold": "VIVOPAC MARKETING SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-05-30",
+     "gold": "2017-05-30",
+     "ok": true
+    },
+    "total": {
+     "pred": "18.8000",
+     "gold": "18.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_084.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR. D.I.Y. SDN BHD",
+     "gold": "MR. D.I.Y. SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-10-18",
+     "gold": "2017-10-18",
+     "ok": true
+    },
+    "total": {
+     "pred": "5.9000",
+     "gold": "5.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_085.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR. D.I.Y. SDN BHD",
+     "gold": "MR. D.I.Y. SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-28",
+     "gold": "2017-12-28",
+     "ok": true
+    },
+    "total": {
+     "pred": "9.9000",
+     "gold": "9.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_086.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "MR. D.I.Y. (KUCHAI) SDN BHD",
+     "gold": "MR. D.I.Y. (KUCHAI) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-03-08",
+     "gold": "2017-03-08",
+     "ok": true
+    },
+    "total": {
+     "pred": "37.8000",
+     "gold": "37.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_087.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "IKANO HANDEL SDN BHD",
+     "gold": "IKANO HANDEL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-07-27",
+     "gold": "2017-07-27",
+     "ok": true
+    },
+    "total": {
+     "pred": "538.0000",
+     "gold": "538.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_088.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "referee"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "IKANO HANDEL SDN BHD",
+     "gold": "IKANO HANDEL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-08-09",
+     "gold": "2017-08-09",
+     "ok": true
+    },
+    "total": {
+     "pred": "99.8000",
+     "gold": "99.80",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_089.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "FY EAGLE ENTERPRISE",
+     "gold": "FY EAGLE ENTERPRISE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-04",
+     "gold": "2017-12-04",
+     "ok": true
+    },
+    "total": {
+     "pred": "7.0000",
+     "gold": "7.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_090.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TRI SHAAS SDN BHD",
+     "gold": "TRI SHAAS SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-03-13",
+     "gold": "2017-03-13",
+     "ok": true
+    },
+    "total": {
+     "pred": "5.0000",
+     "gold": "5.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_091.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "TRI SHAAS SDN BHD",
+     "gold": "TRI SHAAS SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-02-04",
+     "gold": "2017-02-04",
+     "ok": true
+    },
+    "total": {
+     "pred": "85.1000",
+     "gold": "85.10",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_092.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "ADVANCO COMPANY",
+     "gold": "ADVANCO COMPANY",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-23",
+     "gold": "2018-03-23",
+     "ok": true
+    },
+    "total": {
+     "pred": "83.0000",
+     "gold": "83.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_093.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "AEON CO. (M) BHD.",
+     "gold": "AEON CO. (M) BHD.",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-22",
+     "gold": "2018-03-22",
+     "ok": true
+    },
+    "total": {
+     "pred": "5.9000",
+     "gold": "5.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_094.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "AEON CO. (M) BHD",
+     "gold": "AEON CO. (M) BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-09",
+     "gold": "2018-02-09",
+     "ok": true
+    },
+    "total": {
+     "pred": "5.9000",
+     "gold": "5.90",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_095.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "disputed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "POPULAR BOOK CO. (M) SDN BHD",
+     "gold": "POPULAR BOOK CO. (M) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-07",
+     "gold": "2018-01-07",
+     "ok": true
+    },
+    "total": {
+     "pred": "31.4500",
+     "gold": "31.45",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_096.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "referee",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "POPULAR BOOK CO. (M) SDN BHD",
+     "gold": "POPULAR BOOK CO. (M) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-29",
+     "gold": "2018-03-29",
+     "ok": true
+    },
+    "total": {
+     "pred": "9.6500",
+     "gold": "9.65",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_097.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "disputed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "POPULAR BOOK CO. (M) SDN BHD",
+     "gold": "POPULAR BOOK CO. (M) SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-01-12",
+     "gold": "2018-01-12",
+     "ok": true
+    },
+    "total": {
+     "pred": "21.0000",
+     "gold": "21.00",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_098.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "referee",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "referee"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "WAHIN HARDWARE SDN BHD",
+     "gold": "WAHIN HARDWARE SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-04",
+     "gold": "2017-12-04",
+     "ok": true
+    },
+    "total": {
+     "pred": "42.4000",
+     "gold": "42.40",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_099.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "uncertain",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SYARIKAT PERNIAGAAN GIN KEE",
+     "gold": "SYARIKAT PERNIAGAAN GIN KEE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-04",
+     "gold": "2017-12-04",
+     "ok": true
+    },
+    "total": {
+     "pred": "47.7000",
+     "gold": "47.70",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_100.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SYARIKAT PERNIAGAAN GIN KEE",
+     "gold": "SYARIKAT PERNIAGAAN GIN KEE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-02",
+     "gold": "2017-12-02",
+     "ok": true
+    },
+    "total": {
+     "pred": "7.4200",
+     "gold": "7.42",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_101.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SYARIKAT PERNIAGAAN GIN KEE",
+     "gold": "SYARIKAT PERNIAGAAN GIN KEE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-02",
+     "gold": "2017-12-02",
+     "ok": true
+    },
+    "total": {
+     "pred": "29.6800",
+     "gold": "29.68",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_102.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "IKANO HANDEL SDN BHD",
+     "gold": "IKANO HANDEL SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-23",
+     "gold": "2017-12-23",
+     "ok": true
+    },
+    "total": {
+     "pred": "73.3000",
+     "gold": "73.30",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_103.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SYARIKAT PERNIAGAAN GIN KEE",
+     "gold": "SYARIKAT PERNIAGAAN GIN KEE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-28",
+     "gold": "2017-12-28",
+     "ok": true
+    },
+    "total": {
+     "pred": "148.4000",
+     "gold": "148.40",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_104.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "referee",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "T.A.S Leisure Sdn Bhd",
+     "gold": "T.A.S LEISURE SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2017-12-30",
+     "gold": "2017-12-30",
+     "ok": true
+    },
+    "total": {
+     "pred": "102.4000",
+     "gold": "102.40",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_105.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "SWEET FOREST CAFE",
+     "gold": "SWEET FOREST CAFE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-02-14",
+     "gold": "2018-02-14",
+     "ok": true
+    },
+    "total": {
+     "pred": "30.3000",
+     "gold": "30.30",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_106.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": true,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "agreed",
+    "invoice_number": "agreed"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "BEYOND BROTHERS HARDWARE",
+     "gold": "BEYOND BROTHERS HARDWARE",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-14",
+     "gold": "2018-03-14",
+     "ok": true
+    },
+    "total": {
+     "pred": "599.4500",
+     "gold": "599.45",
+     "ok": true
+    }
+   }
+  },
+  {
+   "file": "receipt_107.jpg",
+   "source": "sroie-receipt",
+   "auto_approved": false,
+   "found": true,
+   "confidence": {
+    "tax": "agreed",
+    "total": "agreed",
+    "currency": "agreed",
+    "subtotal": "agreed",
+    "invoice_date": "agreed",
+    "customer_name": "agreed",
+    "supplier_name": "uncertain",
+    "invoice_number": "uncertain"
+   },
+   "fields": {
+    "supplier_name": {
+     "pred": "ZAWIAJAYA FOOD N BEVERAGE SDN BHD",
+     "gold": "ZAWIAJAYA FOOD N BEVERAGE SDN BHD",
+     "ok": true
+    },
+    "invoice_date": {
+     "pred": "2018-03-21",
+     "gold": "2018-03-21",
+     "ok": true
+    },
+    "total": {
+     "pred": "48.1500",
+     "gold": "48.15",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
