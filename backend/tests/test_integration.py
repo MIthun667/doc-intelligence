@@ -132,7 +132,7 @@ def test_spreadsheet_creates_cross_check(client, tmp_path):
     sides = {listed[0]["a"]["filename"], listed[0]["b"]["filename"]}
     assert "ledger.csv" in sides and any(f.endswith(".pdf") for f in sides)
     ledger_side = next(x for x in (listed[0]["a"], listed[0]["b"]) if x["source"] == "spreadsheet")
-    assert ledger_side["location"] == "sheet csv, row 2" and ledger_side["invoice_number"] == "INV-1001"
+    assert ledger_side["location"] == "Row 2" and ledger_side["invoice_number"] == "INV-1001"
     # The ledger has no customer/date/currency columns: no "missing" warnings for those.
     inv = client.get(f"/api/documents/{doc_id}/results").json()["invoices"][0]
     assert not {i["field"] for i in inv["issues"] if i["rule"] == "missing_field"} & {"customer_name", "invoice_date", "currency"}

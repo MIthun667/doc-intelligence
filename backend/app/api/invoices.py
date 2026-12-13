@@ -8,21 +8,22 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import get_queue
 from app.db import get_db
-from app.models import Correction, Invoice
-from app.schemas import CorrectionIn, CorrectionOut, InvoiceDetail, InvoiceOut
+from app.models import Correction, Document, Invoice
+from app.schemas import CorrectionIn, CorrectionOut, InvoiceDetail, InvoiceListItem
 from app.services import EDITABLE_FIELDS, revalidate, set_field
 
 router = APIRouter(prefix="/api", tags=["invoices"])
 
 
-@router.get("/invoices", response_model=list[InvoiceOut])
+@router.get("/invoices", response_model=list[InvoiceListItem])
 def list_invoices(supplier: str | None = Query(None, max_length=200), invoice_number: str | None = None,
                   currency: str | None = None, needs_review: bool | None = None,
                   min_total: Decimal | None = None, max_total: Decimal | None = None,
                   date_from: str | None = None, date_to: str | None = None,
                   limit: int = Query(50, le=500), offset: int = 0, db: Session = Depends(get_db)):
     """Keyword/structured filtering over extracted invoices."""
-    stmt = select(Invoice).order_by(Invoice.created_at.desc())
+    stmt = (select(Invoice, Document.filename).join(Document, Document.id == Invoice.document_id)
+            .options(selectinload(Invoice.issues)).order_by(Invoice.created_at.desc()))
     if supplier:
         stmt = stmt.where(Invoice.supplier_name.ilike(f"%{supplier}%"))
     if invoice_number:
@@ -39,7 +40,13 @@ def list_invoices(supplier: str | None = Query(None, max_length=200), invoice_nu
         stmt = stmt.where(Invoice.invoice_date >= date_from)
     if date_to:
         stmt = stmt.where(Invoice.invoice_date <= date_to)
-    return db.scalars(stmt.limit(limit).offset(offset)).all()
+    out = []
+    for inv, filename in db.execute(stmt.limit(limit).offset(offset)).all():
+        item = InvoiceListItem.model_validate(inv)
+        item.filename = filename
+        item.issues = [i for i in item.issues if not i.resolved]
+        out.append(item)
+    return out
 
 
 def _load(db: Session, invoice_id: uuid.UUID) -> Invoice:

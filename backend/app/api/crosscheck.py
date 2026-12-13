@@ -18,11 +18,11 @@ def _side(inv: Invoice | None, doc: Document | None) -> CrossCheckSide | None:
     if inv is None or doc is None:
         return None
     if inv.source == "spreadsheet":
-        location = f"sheet {inv.sheet_name}, row {inv.row_index}"
+        location = f"Row {inv.row_index}" if inv.sheet_name in (None, "csv") else f"{inv.sheet_name}, row {inv.row_index}"
     elif inv.page_start == inv.page_end:
-        location = f"page {inv.page_start}"
+        location = f"Page {inv.page_start}"
     else:
-        location = f"pages {inv.page_start}-{inv.page_end}"
+        location = f"Pages {inv.page_start}–{inv.page_end}"
     return CrossCheckSide(invoice_id=inv.id, document_id=doc.id, filename=doc.filename, source=inv.source,
                           location=location, invoice_number=inv.invoice_number, total=inv.total,
                           currency=inv.currency)

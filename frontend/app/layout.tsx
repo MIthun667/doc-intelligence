@@ -1,18 +1,19 @@
 import "./globals.css";
-import Link from "next/link";
+import { Public_Sans } from "next/font/google";
+import { Sidebar } from "@/components/Sidebar";
 
-export const metadata = { title: "Document Intelligence" };
+const font = Public_Sans({ subsets: ["latin"], display: "swap", variable: "--font-ui" });
+
+export const metadata = { title: "Invoice Intelligence", description: "Upload invoices, check them and match them to your ledger." };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={font.variable}>
       <body>
-        <nav>
-          <Link href="/">Documents</Link>
-          <Link href="/search">Search</Link>
-          <Link href="/cross-checks">Cross-verification</Link>
-        </nav>
-        <main>{children}</main>
+        <div className="shell">
+          <Sidebar />
+          <main className="content">{children}</main>
+        </div>
       </body>
     </html>
   );

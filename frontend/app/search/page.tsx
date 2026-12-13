@@ -1,75 +1,108 @@
 "use client";
+import { FileSearch, Search as SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { Empty, Notice, PageHeader, Pill } from "@/components/ui";
 import { Invoice, api } from "@/lib/api";
+import { date, location, money } from "@/lib/format";
 
 type Hit = { document_id: string; filename: string; page_no: number; snippet: string; score: number };
+type Row = Invoice & { filename: string | null };
+const MODES = [
+  { key: "hybrid", label: "Best match" },
+  { key: "keyword", label: "Exact words" },
+  { key: "semantic", label: "Similar meaning" },
+];
 
 export default function SearchPage() {
   const [q, setQ] = useState("");
   const [mode, setMode] = useState("hybrid");
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [filters, setFilters] = useState({ supplier: "", invoice_number: "", min_total: "", max_total: "", needs_review: "" });
-  const [invoices, setInvoices] = useState<Invoice[] | null>(null);
+  const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function runSearch(e: React.FormEvent) {
-    e.preventDefault(); setError(null);
-    try { setHits(await api<Hit[]>(`/api/search?${new URLSearchParams({ q, mode })}`)); }
-    catch (err) { setError(String(err)); }
+  async function search(e: React.FormEvent) {
+    e.preventDefault();
+    if (q.trim().length < 2) return;
+    setError(null);
+    try { setHits(await api<Hit[]>(`/api/search?${new URLSearchParams({ q: q.trim(), mode })}`)); }
+    catch { setError("Search isn't available right now. Try again in a moment."); }
   }
-  async function runFilter(e: React.FormEvent) {
-    e.preventDefault(); setError(null);
+  async function find(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
     const params = new URLSearchParams(Object.entries(filters).filter(([, v]) => v !== ""));
-    try { setInvoices(await api<Invoice[]>(`/api/invoices?${params}`)); }
-    catch (err) { setError(String(err)); }
+    try { setRows(await api<Row[]>(`/api/invoices?${params}`)); }
+    catch { setError("Couldn't load invoices. Check the amounts are numbers and try again."); }
   }
+  const set = (k: keyof typeof filters) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setFilters({ ...filters, [k]: e.target.value });
 
   return (
     <>
-      <h1>Search</h1>
-      {error && <p className="err">{error}</p>}
-      <form className="card row" onSubmit={runSearch}>
-        <input style={{ flex: 1 }} placeholder='Search document text, e.g. "late payment fee" or "office chairs"'
-          value={q} onChange={(e) => setQ(e.target.value)} />
-        <select value={mode} onChange={(e) => setMode(e.target.value)}>
-          <option value="hybrid">Hybrid</option><option value="keyword">Keyword</option><option value="semantic">Semantic</option>
-        </select>
-        <button className="primary" disabled={q.length < 2}>Search</button>
-      </form>
-      {hits && (
-        <table>
-          <thead><tr><th>Document</th><th>Page</th><th>Snippet</th><th>Score</th></tr></thead>
-          <tbody>{hits.map((h, i) => (
-            <tr key={i}><td><Link href={`/documents/${h.document_id}`}>{h.filename}</Link></td><td>{h.page_no}</td>
-              <td>{h.snippet}</td><td className="muted">{h.score.toFixed(3)}</td></tr>
-          ))}{hits.length === 0 && <tr><td colSpan={4} className="muted">No matches</td></tr>}</tbody>
-        </table>
-      )}
+      <PageHeader title="Search" description="Search the text of every document, or find invoices by supplier, number or amount." />
+      {error && <div style={{ marginBottom: 16 }}><Notice tone="danger">{error}</Notice></div>}
 
-      <h2>Filter invoices</h2>
-      <form className="card row" onSubmit={runFilter}>
-        <input placeholder="Supplier" value={filters.supplier} onChange={(e) => setFilters({ ...filters, supplier: e.target.value })} />
-        <input placeholder="Invoice number" value={filters.invoice_number} onChange={(e) => setFilters({ ...filters, invoice_number: e.target.value })} />
-        <input placeholder="Min total" type="number" value={filters.min_total} onChange={(e) => setFilters({ ...filters, min_total: e.target.value })} />
-        <input placeholder="Max total" type="number" value={filters.max_total} onChange={(e) => setFilters({ ...filters, max_total: e.target.value })} />
-        <select value={filters.needs_review} onChange={(e) => setFilters({ ...filters, needs_review: e.target.value })}>
-          <option value="">Any status</option><option value="true">Needs review</option><option value="false">Valid</option>
-        </select>
-        <button className="primary">Filter</button>
-      </form>
-      {invoices && (
-        <table>
-          <thead><tr><th>Number</th><th>Date</th><th>Supplier</th><th>Customer</th><th>Total</th><th>Source</th><th>Status</th></tr></thead>
-          <tbody>{invoices.map((i) => (
-            <tr key={i.id}>
-              <td><Link href={`/documents/${i.document_id}`}>{i.invoice_number ?? "-"}</Link></td><td>{i.invoice_date}</td>
-              <td>{i.supplier_name}</td><td>{i.customer_name}</td><td>{i.total} {i.currency}</td><td>{i.source}</td>
-              <td>{i.needs_review ? <span className="badge needs_review">review</span> : <span className="badge completed">valid</span>}</td>
-            </tr>
-          ))}</tbody>
-        </table>
-      )}
+      <section className="panel">
+        <form className="searchbar" onSubmit={search} role="search">
+          <input className="input" aria-label="Search documents" placeholder="Try “office chairs” or “late payment fee”"
+            value={q} onChange={(e) => setQ(e.target.value)} />
+          <button className="btn btn-primary" disabled={q.trim().length < 2}><SearchIcon size={16} aria-hidden /> Search</button>
+        </form>
+        <div className="row" style={{ padding: "0 14px 14px" }}>
+          <div className="segmented" role="radiogroup" aria-label="Search type">
+            {MODES.map((m) => (
+              <button key={m.key} type="button" role="radio" aria-checked={mode === m.key}
+                className={mode === m.key ? "active" : ""} onClick={() => setMode(m.key)}>{m.label}</button>
+            ))}
+          </div>
+        </div>
+        {hits && (hits.length === 0 ? (
+          <Empty icon={<FileSearch size={22} />} title="No matches">Try other words, or switch to “Similar meaning”.</Empty>
+        ) : (
+          <div style={{ borderTop: "1px solid var(--line)" }}>
+            {hits.map((h, i) => (
+              <div key={i} className="hit">
+                <Link href={`/documents/${h.document_id}`} className="cell-title">{h.filename}</Link>
+                <span className="cell-sub"> page {h.page_no}</span>
+                <p>{h.snippet}</p>
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
+
+      <section className="panel">
+        <div className="panel-head"><h2>Find invoices</h2></div>
+        <form className="filters" onSubmit={find}>
+          <input className="input" aria-label="Supplier" placeholder="Supplier" value={filters.supplier} onChange={set("supplier")} />
+          <input className="input" aria-label="Invoice number" placeholder="Invoice number" value={filters.invoice_number} onChange={set("invoice_number")} />
+          <input className="input" aria-label="Minimum total" placeholder="Min total" inputMode="decimal" value={filters.min_total} onChange={set("min_total")} />
+          <input className="input" aria-label="Maximum total" placeholder="Max total" inputMode="decimal" value={filters.max_total} onChange={set("max_total")} />
+          <select className="select" aria-label="Status" value={filters.needs_review} onChange={set("needs_review")}>
+            <option value="">Any status</option><option value="true">Needs review</option><option value="false">Checked</option>
+          </select>
+          <button className="btn btn-primary">Find</button>
+        </form>
+        {rows && (rows.length === 0 ? (
+          <Empty icon={<FileSearch size={22} />} title="No invoices found">Try fewer filters.</Empty>
+        ) : (
+          <table className="table" style={{ borderTop: "1px solid var(--line)" }}>
+            <thead><tr><th>Invoice</th><th className="hide-sm">Date</th><th className="hide-sm">File</th><th className="num">Total</th><th>Status</th></tr></thead>
+            <tbody>{rows.map((r) => (
+              <tr key={r.id}>
+                <td><Link href={`/documents/${r.document_id}?invoice=${r.id}`} className="cell-title">{r.invoice_number ?? "No number"}</Link>
+                  <div className="cell-sub">{r.supplier_name ?? "Unknown supplier"}</div></td>
+                <td className="hide-sm">{date(r.invoice_date)}</td>
+                <td className="hide-sm"><div>{r.filename}</div><div className="cell-sub">{location(r)}</div></td>
+                <td className="num">{money(r.total, r.currency)}</td>
+                <td>{r.needs_review ? <Pill tone="warning">Needs review</Pill> : <Pill tone="success">Checked</Pill>}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ))}
+      </section>
     </>
   );
 }

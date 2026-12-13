@@ -136,6 +136,11 @@ class InvoiceOut(ORM):
     needs_review: bool
 
 
+class InvoiceListItem(InvoiceOut):
+    filename: str | None = None
+    issues: list[IssueOut] = []
+
+
 class InvoiceDetail(InvoiceOut):
     line_items: list[LineItemOut] = []
     issues: list[IssueOut] = []

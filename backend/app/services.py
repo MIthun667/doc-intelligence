@@ -60,7 +60,7 @@ def duplicate_issues(db: Session, inv: Invoice) -> list[Issue]:
                          or inv.supplier_name.strip().lower() == other.supplier_name.strip().lower())
         if same_supplier:
             issues.append(Issue("duplicate_invoice", "error",
-                                f"Invoice number {inv.invoice_number} also appears in document {other.document_id}",
+                                f"Possible duplicate: invoice {inv.invoice_number} from this supplier was already uploaded",
                                 "invoice_number"))
     return issues
 
